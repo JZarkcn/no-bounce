@@ -2,12 +2,12 @@
 import PackageDescription
 
 let package = Package(
-    name: "DockFocus",
+    name: "NoBounce",
     platforms: [.macOS(.v13)],
     targets: [
         .executableTarget(
-            name: "DockFocus",
-            path: "Sources/DockFocus",
+            name: "NoBounce",
+            path: "Sources/NoBounce",
             linkerSettings: [
                 .linkedFramework("AppKit"),
                 .linkedFramework("ServiceManagement"),

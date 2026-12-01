@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 无 GUI 的等价命令行版本，用于验证机制或在脚本 / 快捷指令中调用。
-# 用法：dockfocus.sh on|off|status
+# 用法：nobounce.sh on|off|status
 set -euo pipefail
 
 status() {

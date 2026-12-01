@@ -1,84 +1,102 @@
-# DockFocus
+<p align="center">
+  <img src="Resources/AppIcon.png" width="128" alt="No Bounce icon">
+</p>
 
-macOS 菜单栏小工具：一键禁止 Dock 图标跳动提醒，保护专注。
+<h1 align="center">No Bounce</h1>
 
-- 菜单栏右上角常驻图标，**直观显示当前模式**：
-  - 🌙 `专注` —— Dock 图标不会跳动
-  - 🔔 `自由` —— 系统默认行为，图标正常跳动
-- 点击图标打开菜单切换；也可设置成“单击直接切换、右键开菜单”。
-- 无 Dock 图标、不进 ⌘Tab（`LSUIElement`）。
+<p align="center">
+  Stop Dock icons from bouncing while you focus. One click in the menu bar.<br>
+  <a href="README.zh-CN.md">中文说明（静坞）</a>
+</p>
 
-## 调研结论
+<p align="center">
+  <img src="docs/screenshots/en/welcome.png" width="480" alt="No Bounce welcome window">
+</p>
 
-| 项 | 内容 | 性质 |
-|---|---|---|
-| 跳动来源 | App 调用 `NSApplication.requestUserAttention(_:)`，由 Dock 进程渲染跳动 | 已知事实 |
-| 关闭“求关注”跳动 | `defaults write com.apple.dock no-bouncing -bool true` + `killall Dock` | 未公开键，社区长期使用；有 Tahoe 时代的教程仍推荐此法，但未找到 Apple 官方文档 |
-| 关闭“启动”跳动 | `defaults write com.apple.dock launchanim -bool false` + `killall Dock` | 系统设置里“为打开的应用程序显示动画”的同一开关 |
-| 生效方式 | 必须重启 Dock；Dock 由 launchd 托管，被 kill 后立即自启 | 已知事实 |
-| 其他方案 | 给每个 App 注入代码拦截 `requestUserAttention`：需要关闭 SIP、侵入性强、易随系统更新失效 | 已否决 |
+## What it does
 
-### 设计取舍
+When an app wants your attention, macOS bounces its Dock icon until you look. No Bounce turns that off while you work, and back on when you're done.
 
-- **状态唯一真相源 = 系统偏好 `com.apple.dock`**。App 不另存“当前模式”，每次渲染都重新读取；在 Terminal 手动改过也会在 5 秒内同步到菜单栏。
-- **恢复自由模式时删除键**，而不是写入 `false`，让偏好回到系统默认、可完全回滚。
-- **写入后先校验再重启 Dock**；校验失败会弹窗而不是让 UI 与实际状态不一致。
-- **代价**：每次切换 Dock 会闪一下（约 1 秒），打开中的 Launchpad / 调度中心会被关闭。窗口、桌面空间不受影响。
-- **局限**：跳动被关闭后，提醒本身仍在——红色角标、通知中心照常。只是不再用动画抢注意力。
+- **Shows the current mode in the menu bar:** 🌙 **Focus** means icons don't bounce. 🔔 **Normal** means the usual macOS behavior.
+- **Switches on a schedule:** pick days and hours, for example weekdays 9:00 to 18:00. Overnight ranges work too.
+- **Follows Do Not Disturb (macOS 26+):** a one-time Shortcuts automation switches No Bounce when a Focus turns on or off. The app walks you through it.
+- **Has URL commands:** `open nobounce://on`, `off`, `toggle` and `settings` work from Terminal, Raycast, Alfred or Shortcuts.
+- **Stays out of the way:** no Dock icon, no ⌘Tab entry, no network access, no tracking.
+- **Speaks English and Simplified Chinese:** it follows your system language, and you can change it in Settings.
 
-## 构建与安装
+Badges and notifications still arrive as usual. Only the bounce stops.
 
-需要 macOS 13+、Xcode Command Line Tools（`xcode-select --install`）。
+## Install
+
+1. Download `NoBounce-<version>.dmg` from [Releases](../../releases) and drag **No Bounce** to Applications.
+2. The first time you open it, macOS will say it can't verify the app, because No Bounce isn't signed with a paid Apple Developer ID yet. Click **Done**, then go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**. You only need to do this once.
+
+   If you're comfortable with Terminal, this does the same thing:
+
+   ```bash
+   xattr -dr com.apple.quarantine "/Applications/No Bounce.app"
+   ```
+
+Requires macOS 13 or later. Universal binary (Apple silicon and Intel).
+
+## How it works
+
+There's no magic. No Bounce flips a Dock setting that macOS has had since at least 2009, then restarts the Dock so it takes effect:
 
 ```bash
-git clone <本仓库地址> && cd DockFocus
-scripts/build-app.sh            # 产物：build/DockFocus.app、build/DockFocus.zip(+ .sha256)
-scripts/build-app.sh --install  # 同时复制到 /Applications 并启动
+defaults write com.apple.dock no-bouncing -bool true   # Focus
+defaults delete com.apple.dock no-bouncing             # Normal
+killall Dock                                           # macOS restarts the Dock right away
 ```
 
-开发调试：`swift run`（未打包时“开机自动启动”不可用，其余功能正常）。
+What that means in practice:
 
-ad-hoc 签名的 App 首次打开如被 Gatekeeper 拦截：右键 → 打开，或
-`xattr -dr com.apple.quarantine /Applications/DockFocus.app`。
+- **The Dock blinks for about a second when you switch.** Open windows and Spaces aren't affected. An open Launchpad or Mission Control closes.
+- **Switching back deletes the setting** instead of writing `false`, so your Mac goes back to its real default.
+- **The Dock setting is the only source of truth.** If you change it in Terminal, the menu bar catches up within 5 seconds.
+- **Focus also stops the bounce when an app opens** (`launchanim`). This is on by default. You can turn it off in the menu or in Settings.
 
-## 菜单项
+`no-bouncing` isn't documented by Apple. It has worked for many years, but a future macOS could change it.
 
-| 菜单项 | 说明 | 默认 |
+## Settings
+
+| General | Schedule | Focus link |
 |---|---|---|
-| 切换到专注/自由模式 | 写偏好 + 重启 Dock | — |
-| 专注时也禁用启动跳动 | 同时设置 `launchanim=false` | 关 |
-| 菜单栏显示文字 | 关闭后只显示图标 | 开 |
-| 单击图标直接切换 | 左键切换，右键 / ⌃点击开菜单 | 关 |
-| 退出时恢复自由模式 | 退出 App 时回到系统默认 | 关 |
-| 开机自动启动 | `SMAppService.mainApp` | 关 |
+| <img src="docs/screenshots/en/settings-general.png" width="260" alt="General settings"> | <img src="docs/screenshots/en/settings-schedule.png" width="260" alt="Schedule settings"> | <img src="docs/screenshots/en/settings-focus.png" width="260" alt="Focus link settings"> |
 
-## 不装 App 的等价命令
+## Build from source
+
+Needs macOS 13+ and the Xcode Command Line Tools (`xcode-select --install`). Full Xcode isn't required.
 
 ```bash
-scripts/dockfocus.sh on      # 专注
-scripts/dockfocus.sh off     # 自由
-scripts/dockfocus.sh status
+git clone <this repo> && cd <repo folder>
+scripts/build-app.sh            # builds "build/No Bounce.app" and NoBounce.zip
+scripts/build-app.sh --install  # also copies it to /Applications and opens it
 ```
 
-## 完全卸载
+To build the DMG:
 
 ```bash
-pkill -x DockFocus; rm -rf /Applications/DockFocus.app
+python3 -m venv .venv-dmg && .venv-dmg/bin/pip install dmgbuild   # once
+scripts/build-app.sh && DMGBUILD=.venv-dmg/bin/dmgbuild scripts/build-dmg.sh
+```
+
+The app is about 1,000 lines of Swift with no dependencies. `swift run NoBounce --snapshot <dir>` renders every window to PNG (debug builds only).
+
+## Uninstall
+
+```bash
+pkill -x NoBounce; rm -rf "/Applications/No Bounce.app"
 defaults delete com.apple.dock no-bouncing 2>/dev/null
 defaults delete com.apple.dock launchanim 2>/dev/null
-defaults delete local.dockfocus.app 2>/dev/null
+defaults delete local.nobounce.app 2>/dev/null
 killall Dock
 ```
 
-## 项目结构
+## Support
 
-```
-Package.swift
-Sources/DockFocus/
-  main.swift            入口，accessory 模式
-  AppDelegate.swift     菜单栏图标、菜单、设置
-  DockController.swift  读写 com.apple.dock 偏好、校验、重启 Dock
-Resources/Info.plist    LSUIElement 等
-scripts/build-app.sh    构建 .app + ad-hoc 签名 + zip/sha256
-scripts/dockfocus.sh    命令行版本
-```
+No Bounce is free and open source. If it saves you some focus, you can [buy me a coffee](https://buymeacoffee.com/jzarkcn.sg).
+
+## License
+
+[MIT](LICENSE). Mac, macOS and Dock are trademarks of Apple Inc. No Bounce isn't affiliated with Apple.

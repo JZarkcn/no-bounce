@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No Bounce 静坞 · Install Guide 安装指南</title>
+<style>
+  :root { --bg:#f6f5fc; --card:#fff; --ink:#26215c; --muted:#5f5e5a; --accent:#534ab7; --line:#dcd9f3; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1c1b26; --card:#272535; --ink:#eeedfe; --muted:#b4b2a9; --accent:#afa9ec; --line:#3c3489; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font: 16px/1.6 -apple-system, "PingFang SC", sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 20px 16px 48px; }
+  .lang { display:flex; justify-content:flex-end; gap:6px; margin-bottom: 12px; }
+  .lang button { font: inherit; font-size: 14px; color: var(--accent); background: none; border: 1px solid var(--line); border-radius: 8px; padding: 4px 12px; cursor: pointer; }
+  .lang button[aria-pressed="true"] { background: var(--accent); color: var(--card); border-color: var(--accent); }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin: 0 0 14px; }
+  .step h2 { font-size: 17px; margin: 0 0 6px; display:flex; gap:10px; align-items:center; }
+  .num { flex:none; width:26px; height:26px; border-radius:50%; background:var(--accent); color:var(--card); font-size:14px; display:grid; place-items:center; }
+  .step p { margin: 0 0 10px; }
+  img { display:block; max-width:100%; height:auto; margin: 6px auto 0; border-radius: 10px; }
+  .btn { display:block; text-align:center; background:var(--accent); color:var(--card); text-decoration:none; font-weight:600; font-size:17px; padding:14px; border-radius:12px; margin: 10px 0 8px; }
+  .note { color: var(--muted); font-size: 14px; }
+  details { margin-top: 24px; color: var(--muted); font-size: 14px; }
+  code { background: var(--card); border:1px solid var(--line); border-radius:6px; padding:2px 6px; word-break: break-all; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="lang" role="group" aria-label="Language 语言">
+    <button type="button" data-lang="en" aria-pressed="true">English</button>
+    <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+  </div>
+
+  <section data-lang-block="en">
+    <h1>Opening No Bounce for the first time</h1>
+    <p class="sub">No Bounce isn't signed with a paid Apple Developer ID, so macOS stops it the first time. Allow it once and it opens normally from then on.</p>
+
+    <section class="step">
+      <h2><span class="num">1</span>Open No Bounce once</h2>
+      <p>In Applications, double-click No Bounce. When you see this message, click <b>Done</b>.</p>
+      <img src="{{BLOCKED_EN}}" alt="The message “No Bounce” Not Opened, with the Done button circled" width="266">
+    </section>
+
+    <section class="step">
+      <h2><span class="num">2</span>Open Privacy &amp; Security</h2>
+      <a class="btn" href="x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension">Open Privacy &amp; Security</a>
+      <p class="note">If your browser asks whether to open System Settings, click Allow. If nothing happens, open System Settings and click Privacy &amp; Security in the sidebar.</p>
+    </section>
+
+    <section class="step">
+      <h2><span class="num">3</span>Scroll down and click Open Anyway</h2>
+      <p>Under Security, find this line and click <b>Open Anyway</b>. Enter your Mac password, then click Open.</p>
+      <img src="{{SECURITY_EN}}" alt="Under Security, the Open Anyway button next to “No Bounce” was blocked" width="400">
+      <p class="note">Don't see this line? Go back to step 1 and double-click No Bounce again. The line only shows for about an hour after macOS blocks the app.</p>
+    </section>
+
+    <p>When you're done, a 🔔 icon appears in the menu bar at the top right of your screen. That's No Bounce, ready to go.</p>
+
+    <details>
+      <summary>Comfortable with Terminal? One command does it</summary>
+      <p>Run this, then open the app normally:</p>
+      <p><code>xattr -dr com.apple.quarantine "/Applications/No Bounce.app"</code></p>
+    </details>
+  </section>
+
+  <section data-lang-block="zh" lang="zh-CN" hidden>
+    <h1>第一次打开 静坞 No Bounce</h1>
+    <p class="sub">静坞还没有付费的 Apple 开发者签名，所以 macOS 第一次会拦一下。放行一次，以后都能正常打开。</p>
+
+    <section class="step">
+      <h2><span class="num">1</span>先打开一次 No Bounce</h2>
+      <p>在“应用程序”文件夹里双击 No Bounce。看到下面这个提示，点“<b>完成</b>”。</p>
+      <img src="{{BLOCKED_ZH}}" alt="提示“未打开 No Bounce”，“完成”按钮被圈出" width="266">
+    </section>
+
+    <section class="step">
+      <h2><span class="num">2</span>打开“隐私与安全性”</h2>
+      <a class="btn" href="x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension">打开“隐私与安全性”</a>
+      <p class="note">浏览器问“是否允许打开系统设置”时，点“允许”。没反应的话：打开“系统设置”，左边栏点“隐私与安全性”。</p>
+    </section>
+
+    <section class="step">
+      <h2><span class="num">3</span>滚到最下面，点“仍要打开”</h2>
+      <p>在“安全性”下面找到这一行，点“<b>仍要打开</b>”，输入开机密码，再点“打开”。</p>
+      <img src="{{SECURITY_ZH}}" alt="“安全性”下方，已阻止 No Bounce 一行右边的“仍要打开”按钮" width="400">
+      <p class="note">看不到这一行？回到第 1 步再双击一次 No Bounce，这一行只在被拦后出现约一小时。</p>
+    </section>
+
+    <p>完成后，屏幕右上角菜单栏会出现 🔔 图标，静坞就装好了。</p>
+
+    <details>
+      <summary>会用“终端”？一行命令也可以</summary>
+      <p>运行下面这行，再正常双击打开：</p>
+      <p><code>xattr -dr com.apple.quarantine "/Applications/No Bounce.app"</code></p>
+    </details>
+  </section>
+</main>
+<script>
+  (function () {
+    var buttons = document.querySelectorAll(".lang button");
+    function show(lang) {
+      document.querySelectorAll("[data-lang-block]").forEach(function (el) {
+        el.hidden = el.getAttribute("data-lang-block") !== lang;
+      });
+      buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+    }
+    buttons.forEach(function (b) { b.addEventListener("click", function () { show(b.dataset.lang); }); });
+    var pref = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
+    show(/^zh/i.test(pref) ? "zh" : "en");
+  })();
+</script>
+</body>
+</html>
