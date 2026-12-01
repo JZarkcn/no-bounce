@@ -1,6 +1,6 @@
 # Launch post drafts
 
-Fill in the links before posting: `https://github.com/JZarkcn/no-bounce` is the GitHub repo URL, `<release>` is the release page.
+Links are filled in. The download page is https://github.com/JZarkcn/no-bounce/releases/latest.
 
 Post one at a time, a day or two apart, so you can answer comments on each one. Suggested order: V2EX, then r/macapps, then Show HN, then 少数派.
 
