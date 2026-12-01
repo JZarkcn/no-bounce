@@ -1,6 +1,6 @@
 # Launch post drafts
 
-Fill in the links before posting: `<repo>` is the GitHub repo URL, `<release>` is the release page.
+Fill in the links before posting: `https://github.com/JZarkcn/no-bounce` is the GitHub repo URL, `<release>` is the release page.
 
 Post one at a time, a day or two apart, so you can answer comments on each one. Suggested order: V2EX, then r/macapps, then Show HN, then 少数派.
 
@@ -28,7 +28,7 @@ The trade-off is that the Dock restarts on every switch, so it blinks for about 
 
 It's about 1,000 lines of Swift, MIT licensed, no network access, no dependencies. It isn't notarized yet (I wanted to see if anyone else wants this before paying for a Developer ID), so the first launch needs "Open Anyway" in Privacy & Security, or you can build from source.
 
-<repo>
+https://github.com/JZarkcn/no-bounce
 
 I'd love to hear whether a schedule or the Focus link is more useful to you, and whether anyone has found a way to stop bouncing without restarting the Dock.
 
@@ -56,7 +56,7 @@ Hi r/macapps! I made a small free app for something that bugged me: Dock icons b
 
 **Heads-up:** it isn't notarized yet, so the first time you open it you'll need System Settings → Privacy & Security → Open Anyway. The source is on GitHub if you'd rather build it yourself.
 
-Download and source: <repo>
+Download and source: https://github.com/JZarkcn/no-bounce
 
 Feedback welcome, especially on what would make this worth keeping in your menu bar. It's free; if it helps, there's a tip jar: https://buymeacoffee.com/jzarkcn.sg
 
@@ -84,7 +84,7 @@ Feedback welcome, especially on what would make this worth keeping in your menu 
 
 还没有付费的 Apple 开发者签名，第一次打开要去“隐私与安全性”点一下“仍要打开”。DMG 里带了图文安装指南，也可以自己从源码编译。
 
-MIT 开源，约 1000 行 Swift：<repo>
+MIT 开源，约 1000 行 Swift：https://github.com/JZarkcn/no-bounce
 
 免费使用。觉得有用的话，可以请我喝杯咖啡：https://buymeacoffee.com/jzarkcn.sg
 
@@ -105,6 +105,6 @@ MIT 开源，约 1000 行 Swift：<repo>
 3. **为什么还要做个 App：** 手动敲命令记不住、切不回来，也没法跟专注模式联动。
 4. **静坞怎么用：** 配图走一遍：欢迎窗口 → 菜单栏切换 → 时间表 → 用快捷指令跟勿扰联动。
 5. **局限，坦白说：** 切换时 Dock 闪一下；角标和通知照常；没有开发者签名，第一次要手动放行。
-6. **下载和源码：** <repo>，MIT 开源，不联网。打赏链接：https://buymeacoffee.com/jzarkcn.sg
+6. **下载和源码：** https://github.com/JZarkcn/no-bounce，MIT 开源，不联网。打赏链接：https://buymeacoffee.com/jzarkcn.sg
 
 截图可以用 `docs/screenshots/zh/` 里的图。
