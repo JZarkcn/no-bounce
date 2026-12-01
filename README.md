@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/en/welcome.png" width="480" alt="No Bounce welcome window">
+  <img src="docs/promo/no-bounce-demo.gif" width="720" alt="No Bounce demo: a Dock icon keeps bouncing while you code and share your screen; one click on Focus stops it">
 </p>
 
 ## What it does

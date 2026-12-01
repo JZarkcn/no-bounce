@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/zh/welcome.png" width="480" alt="静坞欢迎窗口">
+  <img src="docs/promo/no-bounce-demo.gif" width="720" alt="静坞演示：写代码和共享屏幕时 Dock 图标一直跳，点一下切到专注就不跳了">
 </p>
 
 ## 它做什么
