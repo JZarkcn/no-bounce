@@ -15,7 +15,7 @@
 
 ## What it does
 
-When an app wants your attention, macOS bounces its Dock icon until you look. No Bounce turns that off while you work, and back on when you're done.
+When an app wants your attention, macOS bounces its Dock icon until you look. No Bounce turns that off while you work, and back on when you're done. It's the app version of `defaults write com.apple.dock no-bouncing -bool true`: a menu bar switch (with a schedule) instead of Terminal commands.
 
 - **Shows the current mode in the menu bar:** 🌙 **Focus** means icons don't bounce. 🔔 **Normal** means the usual macOS behavior.
 - **Switches on a schedule:** pick days and hours, for example weekdays 9:00 to 18:00. Overnight ranges work too.
