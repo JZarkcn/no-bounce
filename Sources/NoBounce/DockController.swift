@@ -21,10 +21,9 @@ enum DockController {
         var errorDescription: String? {
             switch self {
             case let .commandFailed(cmd, code, stderr):
-                return tr("Command failed (\(code)): \(cmd)\n\(stderr)",
-                          "命令失败 (\(code)): \(cmd)\n\(stderr)")
+                return L10n.errorCommand(code: code, command: cmd) + "\n" + stderr
             case let .verifyFailed(key):
-                return tr("Setting did not stick after writing: \(key)", "写入后校验失败: \(key)")
+                return L10n.errorVerify(key: key)
             }
         }
     }

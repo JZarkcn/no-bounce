@@ -1,0 +1,232 @@
+/* Generated from Localization/Strings.csv by scripts/localize.py. Do not edit. */
+
+/* 模式名：不跳。菜单栏图标旁的文字 */
+"mode.focus" = "Focus";
+
+/* 模式名：正常跳。菜单栏图标旁的文字 */
+"mode.normal" = "Normal";
+
+/* 鼠标停在菜单栏图标上的提示 */
+"status.tipFocus" = "Focus: Dock icons won't bounce";
+
+/* 鼠标停在菜单栏图标上的提示 */
+"status.tipNormal" = "Normal: Dock icons bounce as usual";
+
+/* 菜单第一行（灰色，不能点） */
+"menu.headerFocus" = "Focus mode — icons don't bounce";
+
+/* 菜单第一行（灰色，不能点） */
+"menu.headerNormal" = "Normal mode — icons bounce";
+
+/* 菜单第二行，summary 例如“工作日 09:00–18:00” */
+"menu.schedule" = "Schedule: {summary}";
+
+/* 菜单项 */
+"menu.switchToNormal" = "Switch to Normal";
+
+/* 菜单项 */
+"menu.switchToFocus" = "Switch to Focus";
+
+/* 菜单项（可勾选），和设置里同一个开关 */
+"menu.launchOption" = "Also Stop Bounce When Apps Open";
+
+/* 菜单项（可勾选），和设置里同一个开关 */
+"menu.clickOption" = "Click Icon to Switch (Right-Click for Menu)";
+
+/* 菜单项和欢迎窗口按钮 */
+"menu.settings" = "Settings…";
+
+/* 菜单项，打开欢迎窗口 */
+"menu.howItWorks" = "How It Works";
+
+/* 菜单项，打赏 */
+"menu.tip" = "Buy Me a Coffee ☕";
+
+/* 菜单最后一项 */
+"menu.quit" = "Quit {app}";
+
+/* 设置窗口标题 */
+"window.settings" = "{app} Settings";
+
+/* 欢迎窗口标题 */
+"window.welcome" = "Welcome to {app}";
+
+/* 收款码窗口标题 */
+"window.tip" = "Buy Me a Coffee";
+
+/* 切换失败提示框标题 */
+"error.title" = "{app} couldn't switch";
+
+/* 切换失败时的详细原因 */
+"error.command" = "Command failed ({code}): {command}";
+
+/* 切换失败时的详细原因 */
+"error.verify" = "Setting did not stick after writing: {key}";
+
+/* 时间表摘要：周一到周五 */
+"schedule.weekdays" = "Weekdays";
+
+/* 时间表摘要：一周七天 */
+"schedule.everyDay" = "Every day";
+
+/* 时间表摘要里星期之间的分隔符（注意英文是逗号加空格） */
+"schedule.daySeparator" = ", ";
+
+/* 设置窗口的页签 */
+"settings.tabGeneral" = "General";
+
+/* 设置窗口的页签 */
+"settings.tabSchedule" = "Schedule";
+
+/* 设置窗口的页签：和系统专注模式联动 */
+"settings.tabFocusLink" = "Focus Link";
+
+/* 设置 › 通用：开关 */
+"general.launchAnim" = "In Focus, also stop the bounce when apps open";
+
+/* 设置 › 通用：开关 */
+"general.showLabel" = "Show mode name in the menu bar";
+
+/* 设置 › 通用：开关 */
+"general.clickToToggle" = "Click the icon to switch (right-click for menu)";
+
+/* 设置 › 通用：开关 */
+"general.restoreOnQuit" = "Return to Normal when quitting";
+
+/* 设置 › 通用：开关 */
+"general.openAtLogin" = "Open at login";
+
+/* 设置 › 通用：语言选择 */
+"general.language" = "Language";
+
+/* 语言选择里的第一项 */
+"general.followSystem" = "Follow system";
+
+/* 换语言后的提示 */
+"general.restartToApply" = "Restart {app} to apply.";
+
+/* 换语言后的按钮 */
+"general.restartNow" = "Restart Now";
+
+/* 语言选择里的英文（每种语言都写它自己的名字，不翻译） */
+"language.en" = "English";
+
+/* 语言选择里的简体中文（不翻译） */
+"language.zhHans" = "简体中文";
+
+/* 语言选择里的日文（不翻译） */
+"language.ja" = "日本語";
+
+/* 设置 › 时间表：总开关 */
+"schedule.enable" = "Switch to Focus automatically on a schedule";
+
+/* 设置 › 时间表：选星期 */
+"schedule.days" = "Days";
+
+/* 设置 › 时间表：开始时间 */
+"schedule.start" = "Start";
+
+/* 设置 › 时间表：结束时间 */
+"schedule.end" = "End";
+
+/* 设置 › 时间表：说明 */
+"schedule.sameTime" = "Start and end are the same time, so the schedule never runs.";
+
+/* 设置 › 时间表：说明 */
+"schedule.explain" = "Focus turns on at the start time and back to Normal at the end time. You can still switch by hand in between; the schedule only acts at those two moments.";
+
+/* 设置 › 时间表：现在的状态 */
+"schedule.nowInside" = "Right now: inside the schedule.";
+
+/* 设置 › 时间表：现在的状态 */
+"schedule.nowOutside" = "Right now: outside the schedule.";
+
+/* 设置 › 专注联动：说明 */
+"focusLink.intro" = "Follow a macOS Focus: when Do Not Disturb (or any Focus) turns on, {app} switches to Focus; when it turns off, back to Normal.";
+
+/* 设置 › 专注联动：分组标题 */
+"focusLink.setupOnce" = "Set up once, about a minute";
+
+/* 设置 › 专注联动：小字 */
+"focusLink.terminal" = "Also works from Terminal or launchers: open {scheme}://toggle";
+
+/* 欢迎窗口大标题 */
+"welcome.ready" = "{app} is ready";
+
+/* 欢迎窗口副标题 */
+"welcome.subtitle" = "Stop Dock icons from bouncing while you focus.";
+
+/* 欢迎窗口要点 */
+"welcome.click" = "Click the icon in the menu bar to switch.";
+
+/* 欢迎窗口要点 */
+"welcome.dockBlinks" = "The Dock blinks for a second when you switch. That's normal.";
+
+/* 欢迎窗口要点 */
+"welcome.badges" = "Badges and notifications still arrive; only the bounce stops.";
+
+/* 欢迎窗口主按钮 */
+"welcome.start" = "Start Using";
+
+/* 欢迎窗口分隔线上的字 */
+"welcome.optional" = "Optional";
+
+/* 欢迎窗口下半部分标题 */
+"welcome.dndTitle" = "Switch automatically with Do Not Disturb";
+
+/* 欢迎窗口下半部分说明 */
+"welcome.dndSubtitle" = "Set up once in Shortcuts, about a minute. Skip it if you like.";
+
+/* 菜单栏示意图下的小字 */
+"welcome.menuBarHint" = "Top right of your screen";
+
+/* 联动设置第 1 步 */
+"steps.openTitle" = "Open Shortcuts and add an Automation";
+
+/* 联动设置第 1 步的按钮 */
+"steps.openButton" = "Open Shortcuts";
+
+/* 联动设置第 2 步 */
+"steps.pickTitle" = "Pick the Focus and when it runs";
+
+/* 联动设置第 3 步。“打开 URL”是快捷指令里的动作名，要和系统界面一致。需日语母语者核对（对照 macOS 日文界面） */
+"steps.addURL" = "Add “Open URLs” with this link";
+
+/* 联动设置第 4 步，后面接一个链接。需日语母语者核对（对照 macOS 日文界面） */
+"steps.repeatOff" = "Repeat for “When Turning Off” with";
+
+/* 联动设置下的小字 */
+"steps.requirement" = "Needs macOS 26 or later. Works with any Focus, not just Do Not Disturb.";
+
+/* 复制链接按钮 */
+"steps.copy" = "Copy";
+
+/* 复制链接按钮，点过以后 */
+"steps.copied" = "Copied";
+
+/* 步骤里的路径：快捷指令 App 的名字，要和系统一致 */
+"crumb.shortcuts" = "Shortcuts";
+
+/* 步骤里的路径：快捷指令里的页面名，要和系统一致 */
+"crumb.automation" = "Automation";
+
+/* 步骤里的路径：系统的专注模式，要和系统一致 */
+"crumb.focus" = "Focus";
+
+/* 步骤里的路径：系统的勿扰模式，要和系统一致 */
+"crumb.dnd" = "Do Not Disturb";
+
+/* 步骤里的路径：自动化的触发时机，要和系统一致。需日语母语者核对（对照 macOS 日文界面） */
+"crumb.turningOn" = "When Turning On";
+
+/* 步骤里的路径：自动化的运行方式，要和系统一致。需日语母语者核对（对照 macOS 日文界面） */
+"crumb.runImmediately" = "Run Immediately";
+
+/* 收款码窗口标题 */
+"tip.thanks" = "Thanks for the coffee ☕";
+
+/* 收款码窗口说明 */
+"tip.scan" = "Scan with your phone. Any amount helps.";
+
+/* 收款码窗口下方链接 */
+"tip.card" = "Pay by card instead";

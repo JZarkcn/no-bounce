@@ -147,15 +147,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         lastRenderedFocus = focus
 
         // 专注：实心月亮（与系统“专注模式”视觉语言一致）；默认：铃铛。
-        let label = focus ? tr("Focus", "专注") : tr("Normal", "自由")
+        let label = focus ? L10n.modeFocus : L10n.modeNormal
         let image = NSImage(systemSymbolName: focus ? "moon.fill" : "bell",
                             accessibilityDescription: label)
         image?.isTemplate = true // 自动适配深浅色菜单栏
         button.image = image
         button.title = defaults.bool(forKey: Pref.showLabel) ? " " + label : ""
         button.toolTip = focus
-            ? tr("Focus: Dock icons won't bounce", "专注模式：Dock 图标不会跳动提醒")
-            : tr("Normal: Dock icons bounce as usual", "自由模式：Dock 图标会正常跳动提醒")
+            ? L10n.statusTipFocus
+            : L10n.statusTipNormal
         button.appearsDisabled = isBusy
     }
 
@@ -187,8 +187,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let focus = DockController.isBouncingDisabled
 
         let header = NSMenuItem(
-            title: focus ? tr("Focus mode — icons don't bounce", "当前：专注模式（不跳动）")
-                         : tr("Normal mode — icons bounce", "当前：自由模式（正常跳动）"),
+            title: focus ? L10n.menuHeaderFocus
+                         : L10n.menuHeaderNormal,
             action: nil, keyEquivalent: "")
         header.isEnabled = false
         header.image = NSImage(systemSymbolName: focus ? "moon.fill" : "bell",
@@ -197,7 +197,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         let schedule = Schedule.load()
         if schedule.enabled {
-            let item = NSMenuItem(title: tr("Schedule: ", "时间表：") + schedule.summary,
+            let item = NSMenuItem(title: L10n.menuSchedule(summary: schedule.summary),
                                   action: nil, keyEquivalent: "")
             item.isEnabled = false
             item.image = NSImage(systemSymbolName: "clock", accessibilityDescription: nil)
@@ -206,8 +206,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(.separator())
 
         let toggleItem = NSMenuItem(
-            title: focus ? tr("Switch to Normal", "切换到自由模式")
-                         : tr("Switch to Focus", "切换到专注模式"),
+            title: focus ? L10n.menuSwitchToNormal
+                         : L10n.menuSwitchToFocus,
             action: #selector(toggle), keyEquivalent: "")
         toggleItem.target = self
         toggleItem.isEnabled = !isBusy
@@ -217,14 +217,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         // 常用开关：与设置窗口“通用”页里的同名选项是同一个设置
         let launchItem = NSMenuItem(
-            title: tr("Also Stop Bounce When Apps Open", "也禁止打开 App 时的跳动"),
+            title: L10n.menuLaunchOption,
             action: #selector(toggleLaunchAnimOption), keyEquivalent: "")
         launchItem.target = self
         launchItem.state = defaults.bool(forKey: Pref.includeLaunchAnim) ? .on : .off
         menu.addItem(launchItem)
 
         let clickItem = NSMenuItem(
-            title: tr("Click Icon to Switch (Right-Click for Menu)", "单击图标直接切换（右键打开菜单）"),
+            title: L10n.menuClickOption,
             action: #selector(toggleClickOption), keyEquivalent: "")
         clickItem.target = self
         clickItem.state = defaults.bool(forKey: Pref.clickToToggle) ? .on : .off
@@ -232,25 +232,25 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         menu.addItem(.separator())
 
-        let settings = NSMenuItem(title: tr("Settings…", "设置…"),
+        let settings = NSMenuItem(title: L10n.menuSettings,
                                   action: #selector(showSettings), keyEquivalent: ",")
         settings.target = self
         menu.addItem(settings)
 
-        let welcome = NSMenuItem(title: tr("How It Works", "使用说明"),
+        let welcome = NSMenuItem(title: L10n.menuHowItWorks,
                                  action: #selector(showWelcome), keyEquivalent: "")
         welcome.target = self
         menu.addItem(welcome)
 
         if TipJar.isAvailable {
-            let tip = NSMenuItem(title: tr("Buy Me a Coffee ☕", "请我喝杯咖啡 ☕"),
+            let tip = NSMenuItem(title: L10n.menuTip,
                                  action: #selector(showTip), keyEquivalent: "")
             tip.target = self
             menu.addItem(tip)
         }
 
         menu.addItem(.separator())
-        menu.addItem(NSMenuItem(title: tr("Quit \(AppInfo.name)", "退出 \(AppInfo.nameZh)"),
+        menu.addItem(NSMenuItem(title: L10n.menuQuit,
                                 action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
     }
 
@@ -304,14 +304,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     // MARK: - 窗口
 
     @objc func showSettings() {
-        present(&settingsWindow, title: tr("\(AppInfo.name) Settings", "\(AppInfo.nameZh) 设置")) {
+        present(&settingsWindow, title: L10n.windowSettings) {
             SettingsView()
         }
     }
 
     @objc func showWelcome() {
         defaults.set(true, forKey: Pref.hasSeenWelcome)
-        present(&welcomeWindow, title: tr("Welcome to \(AppInfo.name)", "欢迎使用 \(AppInfo.nameZh)")) {
+        present(&welcomeWindow, title: L10n.windowWelcome) {
             WelcomeView(
                 openSettings: { [weak self] in
                     self?.welcomeWindow?.close()
@@ -325,7 +325,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     @objc func showTip() {
         if TipJar.prefersQR, let image = TipJar.qrImage {
             let openWeb: (() -> Void)? = TipJar.url.map { url in { NSWorkspace.shared.open(url) } }
-            present(&tipWindow, title: tr("Buy Me a Coffee", "请我喝杯咖啡")) {
+            present(&tipWindow, title: L10n.windowTip) {
                 TipView(image: image, openWeb: openWeb)
             }
         } else if let url = TipJar.url {
@@ -348,7 +348,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     private func showError(_ error: Error) {
         let alert = NSAlert()
-        alert.messageText = tr("\(AppInfo.name) couldn't switch", "\(AppInfo.nameZh) 操作失败")
+        alert.messageText = L10n.errorTitle
         alert.informativeText = error.localizedDescription
         alert.alertStyle = .warning
         NSApp.activate(ignoringOtherApps: true)

@@ -6,11 +6,11 @@ struct SettingsView: View {
     var body: some View {
         TabView {
             GeneralTab()
-                .tabItem { Label(tr("General", "通用"), systemImage: "gearshape") }
+                .tabItem { Label(L10n.settingsTabGeneral, systemImage: "gearshape") }
             ScheduleTab()
-                .tabItem { Label(tr("Schedule", "时间表"), systemImage: "clock") }
+                .tabItem { Label(L10n.settingsTabSchedule, systemImage: "clock") }
             FocusLinkTab()
-                .tabItem { Label(tr("Focus Link", "专注联动"), systemImage: "moon") }
+                .tabItem { Label(L10n.settingsTabFocusLink, systemImage: "moon") }
         }
         .padding(20)
         .frame(width: 520, height: 480)
@@ -29,13 +29,11 @@ struct GeneralTab: View {
 
     var body: some View {
         Form {
-            Toggle(tr("In Focus, also stop the bounce when apps open",
-                      "专注时也禁用 App 打开时的跳动"), isOn: $includeLaunchAnim)
-            Toggle(tr("Show mode name in the menu bar", "菜单栏显示模式文字"), isOn: $showLabel)
-            Toggle(tr("Click the icon to switch (right-click for menu)",
-                      "单击图标直接切换（右键打开菜单）"), isOn: $clickToToggle)
-            Toggle(tr("Return to Normal when quitting", "退出时恢复自由模式"), isOn: $restoreOnQuit)
-            Toggle(tr("Open at login", "开机自动启动"), isOn: Binding(
+            Toggle(L10n.generalLaunchAnim, isOn: $includeLaunchAnim)
+            Toggle(L10n.generalShowLabel, isOn: $showLabel)
+            Toggle(L10n.generalClickToToggle, isOn: $clickToToggle)
+            Toggle(L10n.generalRestoreOnQuit, isOn: $restoreOnQuit)
+            Toggle(L10n.generalOpenAtLogin, isOn: Binding(
                 get: { login.enabled },
                 set: { login.set($0) }))
             if let error = login.error {
@@ -43,17 +41,18 @@ struct GeneralTab: View {
             }
 
             Section {
-                Picker(tr("Language", "语言"), selection: $language) {
-                    Text(tr("Follow system", "跟随系统")).tag("")
-                    Text("English").tag("en")
-                    Text("简体中文").tag("zh")
+                Picker(L10n.generalLanguage, selection: $language) {
+                    Text(L10n.generalFollowSystem).tag("")
+                    Text(L10n.languageEn).tag("en")
+                    Text(L10n.languageZhHans).tag("zh-Hans")
+                    Text(L10n.languageJa).tag("ja")
                 }
                 if language != L10n.startupOverride {
                     HStack {
-                        Text(tr("Restart \(AppInfo.name) to apply.", "重新打开 \(AppInfo.nameZh) 后生效。"))
+                        Text(L10n.generalRestartToApply)
                             .foregroundStyle(.secondary)
                         Spacer()
-                        Button(tr("Restart Now", "立即重新打开")) { relaunch() }
+                        Button(L10n.generalRestartNow) { relaunch() }
                     }
                 }
             }
@@ -61,9 +60,10 @@ struct GeneralTab: View {
         .formStyle(.grouped)
     }
 
-    @AppStorage("languageOverride") private var language = ""
+    @AppStorage(L10n.overrideKey) private var language = L10n.startupOverride
 
     private func relaunch() {
+        L10n.applyLanguageOverride(language)
         let path = Bundle.main.bundlePath
         let task = Process()
         task.executableURL = URL(fileURLWithPath: "/bin/sh")
@@ -98,11 +98,11 @@ struct ScheduleTab: View {
 
     var body: some View {
         Form {
-            Toggle(tr("Switch to Focus automatically on a schedule", "按时间表自动切换到专注模式"),
+            Toggle(L10n.scheduleEnable,
                    isOn: $enabled)
 
             Group {
-                LabeledContent(tr("Days", "日期")) {
+                LabeledContent(L10n.scheduleDays) {
                     HStack(spacing: 4) {
                         ForEach(Schedule.orderedWeekdays, id: \.self) { day in
                             Toggle(Schedule.shortName(day), isOn: dayBinding(day))
@@ -110,9 +110,9 @@ struct ScheduleTab: View {
                         }
                     }
                 }
-                DatePicker(tr("Start", "开始"), selection: timeBinding($start),
+                DatePicker(L10n.scheduleStart, selection: timeBinding($start),
                            displayedComponents: .hourAndMinute)
-                DatePicker(tr("End", "结束"), selection: timeBinding($end),
+                DatePicker(L10n.scheduleEnd, selection: timeBinding($end),
                            displayedComponents: .hourAndMinute)
             }
             .disabled(!enabled)
@@ -129,16 +129,13 @@ struct ScheduleTab: View {
     private var footnote: String {
         let s = Schedule.load()
         if start == end {
-            return tr("Start and end are the same time, so the schedule never runs.",
-                      "开始和结束时间相同，时间表不会生效。")
+            return L10n.scheduleSameTime
         }
-        var text = tr(
-            "Focus turns on at the start time and back to Normal at the end time. You can still switch by hand in between; the schedule only acts at those two moments.",
-            "到开始时间自动进入专注，到结束时间自动恢复自由。中间仍可手动切换，时间表只在这两个时刻动作。")
+        var text = L10n.scheduleExplain
         if enabled {
             text += "\n" + (s.isActive(at: Date())
-                ? tr("Right now: inside the schedule.", "现在：在时间段内。")
-                : tr("Right now: outside the schedule.", "现在：不在时间段内。"))
+                ? L10n.scheduleNowInside
+                : L10n.scheduleNowOutside)
         }
         return text
     }
@@ -173,17 +170,14 @@ struct FocusLinkTab: View {
     var body: some View {
         Form {
             Section {
-                Text(tr(
-                    "Follow a macOS Focus: when Do Not Disturb (or any Focus) turns on, \(AppInfo.name) switches to Focus; when it turns off, back to Normal.",
-                    "跟随系统的专注模式：勿扰（或任何专注模式）打开时，\(AppInfo.nameZh) 自动进入专注；关闭时自动恢复自由。"))
+                Text(L10n.focusLinkIntro)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            Section(tr("Set up once, about a minute", "一次性设置，约 1 分钟")) {
+            Section(L10n.focusLinkSetupOnce) {
                 ShortcutsSetupSteps().padding(.vertical, 4)
             }
             Section {
-                Text(tr("Also works from Terminal or launchers: open \(AppInfo.urlScheme)://toggle",
-                        "终端或启动器里也可用：open \(AppInfo.urlScheme)://toggle"))
+                Text(L10n.focusLinkTerminal)
                     .font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
             }
         }

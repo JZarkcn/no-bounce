@@ -1,0 +1,13 @@
+term,check,note,zh-Hans,en,ja
+No Bounce,no,App 名。句子里写 {app}，会自动换成本行,静坞,No Bounce,No Bounce
+Focus,yes,App 的“不跳”模式。同一个英文词也指系统的专注模式，两种中文/日文都含这两个字，所以一起检查,专注,Focus,集中
+Normal,yes,App 的“正常跳”模式,自由,Normal,通常
+Dock,yes,程序坞。三种语言都保留英文 Dock,Dock,Dock,Dock
+menu bar,yes,屏幕顶部菜单栏,菜单栏,menu bar,メニューバー
+bounce,yes,Dock 图标的跳动,跳,bounce,跳ね
+Do Not Disturb,yes,系统的勿扰模式，用系统自己的叫法,勿扰,Do Not Disturb,おやすみモード
+Shortcuts,yes,系统的“快捷指令” App，用系统自己的叫法,快捷指令,Shortcuts,ショートカット
+Automation,yes,快捷指令里的“自动化”页面,自动化,Automation,オートメーション
+Settings,yes,本 App 的设置窗口,设置,Settings,設定
+Schedule,yes,按时间自动切换的功能,时间表,Schedule,スケジュール
+Buy Me a Coffee,yes,打赏,请我喝杯咖啡,Buy Me a Coffee,コーヒーをおごる

@@ -1,7 +1,8 @@
 .build/
 build/
 .swiftpm/
-*.xcodeproj/
+xcuserdata/
+*.xcuserstate
 DerivedData/
 .DS_Store
 .venv-dmg/

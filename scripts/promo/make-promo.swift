@@ -1,5 +1,5 @@
 // No Bounce 宣传短片渲染器：逐帧用 CoreGraphics 画，AVAssetWriter 编成 H.264 MP4，再出一个 README 用的 GIF。
-// 用法：swiftc -O scripts/promo/make-promo.swift -o build/promo/make-promo && build/promo/make-promo <输出目录> [frame <秒>...]
+// 用法：swiftc -O scripts/promo/make-promo.swift -o build/promo/make-promo && build/promo/make-promo <输出目录> [lang=en|zh|ja] [frame <秒>...] [nogif]
 //   frame 模式只导出指定时刻的 PNG，用来检查画面。
 // Dock 跳动节奏：读 <输出目录>/bounce.json（由 measure-bounce.swift 从真实录屏测得），没有就用默认值。
 import AppKit
@@ -36,6 +36,49 @@ struct BounceProfile: Decodable {
 }
 
 let outDir = URL(fileURLWithPath: CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "build/promo")
+
+/// 画面里的文字：lang=en（默认）/ zh / ja。字幕只进 MP4，GIF 不带（README 里太小看不清）。
+struct PromoCopy {
+    var caption1, caption2, caption3: String
+    var focus, normal, sharing: String
+    var tagline, chip: String
+    var subs: [(Double, Double, String)]
+    var suffix: String
+
+    static func forLang(_ lang: String) -> PromoCopy {
+        let url = "github.com/JZarkcn/no-bounce   ·   "
+        let cue1 = (0.45, 3.55), cue2 = (3.85, 7.2), cue3 = (7.45, 9.55)
+        switch lang {
+        case "zh":
+            return PromoCopy(caption1: "正在专心写代码。", caption2: "正在共享屏幕。", caption3: "点一下，安静了。",
+                             focus: "专注", normal: "自由", sharing: "你正在共享屏幕",
+                             tagline: "静坞：专注时，Dock 图标不再跳。", chip: url + "免费开源",
+                             subs: [(cue1.0, cue1.1, "正在写代码，聊天软件的图标在 Dock 里一直跳。"),
+                                    (cue2.0, cue2.1, "开会共享屏幕，所有人都看着它跳。"),
+                                    (cue3.0, cue3.1, "在菜单栏点一下，切到专注，马上就不跳了。")],
+                             suffix: "-zh")
+        case "ja":
+            return PromoCopy(caption1: "コーディングに集中。", caption2: "画面共有中。", caption3: "ワンクリックで静かに。",
+                             focus: "集中", normal: "通常", sharing: "画面を共有しています",
+                             tagline: "集中したいとき、Dock のアイコンを跳ねさせない。", chip: url + "無料・オープンソース",
+                             subs: [(cue1.0, cue1.1, "コーディング中、チャットアプリのアイコンが Dock で跳ね続ける。"),
+                                    (cue2.0, cue2.1, "会議で画面共有中。跳ねているのがみんなに見えてしまう。"),
+                                    (cue3.0, cue3.1, "メニューバーをワンクリックして集中へ。すぐに止まる。")],
+                             suffix: "-ja")
+        default:
+            return PromoCopy(caption1: "Deep in code.", caption2: "Sharing your screen.", caption3: "One click. Silence.",
+                             focus: "Focus", normal: "Normal", sharing: "You're sharing your screen",
+                             tagline: "Stop Dock icons bouncing while you focus.", chip: url + "free & open source",
+                             subs: [(cue1.0, cue1.1, "You're coding. A chat app keeps bouncing in the Dock."),
+                                    (cue2.0, cue2.1, "In a meeting, sharing your screen. Everyone sees it bounce."),
+                                    (cue3.0, cue3.1, "One click in the menu bar switches to Focus. The bouncing stops.")],
+                             suffix: "")
+        }
+    }
+}
+let lang = CommandLine.arguments.first { $0.hasPrefix("lang=") }.map { String($0.dropFirst(5)) } ?? "en"
+let copy = PromoCopy.forLang(lang)
+var showSubs = true
 let profile: BounceProfile = {
     let url = outDir.appendingPathComponent("bounce.json")
     if let d = try? Data(contentsOf: url), let p = try? JSONDecoder().decode(BounceProfile.self, from: d) {
@@ -243,7 +286,7 @@ func drawMonitor(_ cv: Canvas, focus: Bool, chatLift: CGFloat, badge: Int, pillP
     cv.fill(pr, focus ? C.indigo : rgb(0x1F1A3D, 0.08), radius: pr.height / 2)
     cv.symbol(focus ? "moon.fill" : "bell.fill", in: CGRect(x: pr.minX + 12, y: pr.minY + 7, width: 22, height: pr.height - 14),
               color: focus ? C.white : C.ink)
-    cv.text(focus ? "Focus" : "Normal", size: 22, weight: .bold, color: focus ? C.white : C.ink,
+    cv.text(focus ? copy.focus : copy.normal, size: 22, weight: .bold, color: focus ? C.white : C.ink,
             at: CGPoint(x: pr.minX + 42, y: pr.midY + 8))
     cv.text("9:41", size: 22, weight: .semibold, color: C.ink, at: CGPoint(x: s.maxX - 24, y: s.minY + 30), align: 1)
     // Dock
@@ -419,7 +462,7 @@ func drawMain(_ cv: Canvas) {
             cv.fill(share.insetBy(dx: -7, dy: -7), C.zoomGreen, radius: 18)
             drawEditor(cv, in: share, typed: 9, fontScale: 0.85)
             // “你正在共享屏幕”
-            let label = "You're sharing your screen"
+            let label = copy.sharing
             let lw = cv.textWidth(label, size: 22, weight: .bold) + 40
             let lr = CGRect(x: share.midX - lw / 2, y: s.minY + Monitor.menuH + 10, width: lw, height: 38)
             cv.fill(lr, C.zoomGreen, radius: 10)
@@ -463,11 +506,11 @@ func drawMain(_ cv: Canvas) {
 
     // 标题
     if t < T.zoomScene {
-        caption(cv, "Deep in code.", appear: prog(t, 0.05, 0.35))
+        caption(cv, copy.caption1, appear: prog(t, 0.05, 0.35))
     } else if t < T.camIn {
-        caption(cv, "Sharing your screen.", appear: prog(t, T.zoomScene + 0.05, T.zoomScene + 0.35))
+        caption(cv, copy.caption2, appear: prog(t, T.zoomScene + 0.05, T.zoomScene + 0.35))
     } else if t >= T.camOut + 0.15 {
-        caption(cv, "One click. Silence.", appear: prog(t, T.camOut + 0.15, T.camOut + 0.45), color: C.indigo)
+        caption(cv, copy.caption3, appear: prog(t, T.camOut + 0.15, T.camOut + 0.45), color: C.indigo)
     }
     // 场景切换：色块擦除
     let wipe = prog(t, T.zoomScene - 0.18, T.zoomScene + 0.18)
@@ -585,7 +628,7 @@ func drawEnd(_ cv: Canvas) {
         cv.ctx.saveGState(); cv.ctx.setAlpha(CGFloat(nameA))
         let x = tx + CGFloat(1 - nameA) * 40
         cv.text("No Bounce", size: 156, weight: .heavy, color: C.ink, at: CGPoint(x: x, y: ground - 120), tracking: -3)
-        cv.text("Stop Dock icons bouncing while you focus.", size: 40, weight: .semibold, color: rgb(0x5F5E5A),
+        cv.text(copy.tagline, size: 40, weight: .semibold, color: rgb(0x5F5E5A),
                 at: CGPoint(x: x + 6, y: ground - 40))
         cv.ctx.restoreGState()
     }
@@ -593,11 +636,26 @@ func drawEnd(_ cv: Canvas) {
     let urlA = easeOut(prog(t, 2.55, 3.0))
     if urlA > 0 {
         cv.ctx.saveGState(); cv.ctx.setAlpha(CGFloat(urlA))
-        let s = "github.com/JZarkcn/no-bounce   ·   free & open source"
+        let s = copy.chip
         let w = cv.textWidth(s, size: 34, weight: .bold) + 48
         let r = CGRect(x: W / 2 - w / 2, y: ground + 110 + CGFloat(1 - urlA) * 20, width: w, height: 70)
         cv.fill(r, C.indigo, radius: 20)
         cv.text(s, size: 34, weight: .bold, color: C.white, at: CGPoint(x: r.minX + 24, y: r.midY + 12))
+        cv.ctx.restoreGState()
+    }
+}
+
+/// 底部字幕：半透明黑底白字，居中。
+func subtitle(_ cv: Canvas) {
+    guard showSubs else { return }
+    for (start, end, line) in copy.subs where cv.t >= start && cv.t < end {
+        let a = min(prog(cv.t, start, start + 0.15), 1 - prog(cv.t, end - 0.15, end))
+        let size: CGFloat = 40
+        let w = cv.textWidth(line, size: size, weight: .semibold) + 60
+        let r = CGRect(x: W / 2 - w / 2, y: 962, width: w, height: 72)
+        cv.ctx.saveGState(); cv.ctx.setAlpha(CGFloat(a))
+        cv.fill(r, rgb(0x000000, 0.74), radius: 16)
+        cv.text(line, size: size, weight: .semibold, color: C.white, at: CGPoint(x: W / 2, y: r.midY + 14), align: 0.5)
         cv.ctx.restoreGState()
     }
 }
@@ -610,6 +668,7 @@ func render(_ cv: Canvas) {
         if k < 1 { cv.fill(CGRect(x: 0, y: CGFloat(easeOut(k)) * H, width: W, height: H), C.indigo) }
     } else {
         drawMain(cv)
+        subtitle(cv)
         let k = prog(cv.t, T.endCard - 0.2, T.endCard)
         if k > 0 { cv.fill(CGRect(x: 0, y: H - CGFloat(easeInOut(k)) * H, width: W, height: H), C.indigo) }
     }
@@ -636,7 +695,7 @@ func savePNG(_ t: Double, _ name: String) {
 }
 
 func writeMP4() {
-    let url = outDir.appendingPathComponent("no-bounce-promo.mp4")
+    let url = outDir.appendingPathComponent("no-bounce-promo\(copy.suffix).mp4")
     try? FileManager.default.removeItem(at: url)
     let writer = try! AVAssetWriter(outputURL: url, fileType: .mp4)
     let input = AVAssetWriterInput(mediaType: .video, outputSettings: [
@@ -673,9 +732,11 @@ func writeMP4() {
 
 /// README 用的 GIF：缩小、降帧。
 func writeGIF(width: Int = 800, fps: Int = 20) {
-    let url = outDir.appendingPathComponent("no-bounce-demo.gif")
+    let url = outDir.appendingPathComponent("no-bounce-demo\(copy.suffix).gif")
     let h = Int(Double(width) * Double(H / W))
     let frames = Int(DURATION * Double(fps))
+    showSubs = false
+    defer { showSubs = true }
     let dest = CGImageDestinationCreateWithURL(url as CFURL, UTType.gif.identifier as CFString, frames, nil)!
     CGImageDestinationSetProperties(dest, [kCGImagePropertyGIFDictionary: [kCGImagePropertyGIFLoopCount: 0]] as CFDictionary)
     let props = [kCGImagePropertyGIFDictionary: [kCGImagePropertyGIFDelayTime: 1.0 / Double(fps),
@@ -690,7 +751,7 @@ func writeGIF(width: Int = 800, fps: Int = 20) {
 }
 
 try? FileManager.default.createDirectory(at: outDir, withIntermediateDirectories: true)
-let args = Array(CommandLine.arguments.dropFirst(2))
+let args = Array(CommandLine.arguments.dropFirst(2)).filter { !$0.hasPrefix("lang=") }
 if args.first == "frame" {
     for s in args.dropFirst() { if let t = Double(s) { savePNG(t, "frame-\(s).png") } }
 } else {

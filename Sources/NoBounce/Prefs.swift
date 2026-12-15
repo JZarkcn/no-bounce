@@ -81,12 +81,12 @@ struct Schedule: Equatable {
     var summary: String {
         let days: String
         if weekdays == Set(2...6) {
-            days = tr("Weekdays", "工作日")
+            days = L10n.scheduleWeekdays
         } else if weekdays.count == 7 {
-            days = tr("Every day", "每天")
+            days = L10n.scheduleEveryDay
         } else {
             days = Schedule.orderedWeekdays.filter(weekdays.contains)
-                .map(Schedule.shortName).joined(separator: tr(", ", "、"))
+                .map(Schedule.shortName).joined(separator: L10n.scheduleDaySeparator)
         }
         return "\(days) \(Schedule.clock(startMinutes))–\(Schedule.clock(endMinutes))"
     }
@@ -97,7 +97,8 @@ struct Schedule: Equatable {
     static func shortName(_ weekday: Int) -> String {
         var cal = Calendar(identifier: .gregorian)
         cal.locale = L10n.locale
-        let symbols = L10n.isChinese ? cal.veryShortStandaloneWeekdaySymbols : cal.shortStandaloneWeekdaySymbols
+        // 中文、日文用一个字（一 / 月），英文用缩写（Mon）
+        let symbols = L10n.current == "en" ? cal.shortStandaloneWeekdaySymbols : cal.veryShortStandaloneWeekdaySymbols
         return symbols[(weekday - 1) % 7]
     }
 

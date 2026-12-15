@@ -1,5 +1,5 @@
 // 生成 App 图标：月亮下面静静停在 Dock 上的三个图标。
-// 用法：swiftc -O scripts/make-icon.swift -o build/make-icon && build/make-icon Resources/AppIcon.icns
+// 用法：swiftc -O scripts/make-icon.swift -o build/make-icon && build/make-icon Resources/Bundle/AppIcon.icns
 import AppKit
 import SwiftUI
 

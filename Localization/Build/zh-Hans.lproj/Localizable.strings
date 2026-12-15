@@ -1,0 +1,232 @@
+/* Generated from Localization/Strings.csv by scripts/localize.py. Do not edit. */
+
+/* 模式名：不跳。菜单栏图标旁的文字 */
+"mode.focus" = "专注";
+
+/* 模式名：正常跳。菜单栏图标旁的文字 */
+"mode.normal" = "自由";
+
+/* 鼠标停在菜单栏图标上的提示 */
+"status.tipFocus" = "专注模式：Dock 图标不会跳动提醒";
+
+/* 鼠标停在菜单栏图标上的提示 */
+"status.tipNormal" = "自由模式：Dock 图标会正常跳动提醒";
+
+/* 菜单第一行（灰色，不能点） */
+"menu.headerFocus" = "当前：专注模式（不跳动）";
+
+/* 菜单第一行（灰色，不能点） */
+"menu.headerNormal" = "当前：自由模式（正常跳动）";
+
+/* 菜单第二行，summary 例如“工作日 09:00–18:00” */
+"menu.schedule" = "时间表：{summary}";
+
+/* 菜单项 */
+"menu.switchToNormal" = "切换到自由模式";
+
+/* 菜单项 */
+"menu.switchToFocus" = "切换到专注模式";
+
+/* 菜单项（可勾选），和设置里同一个开关 */
+"menu.launchOption" = "也禁止打开 App 时的跳动";
+
+/* 菜单项（可勾选），和设置里同一个开关 */
+"menu.clickOption" = "单击图标直接切换（右键打开菜单）";
+
+/* 菜单项和欢迎窗口按钮 */
+"menu.settings" = "设置…";
+
+/* 菜单项，打开欢迎窗口 */
+"menu.howItWorks" = "使用说明";
+
+/* 菜单项，打赏 */
+"menu.tip" = "请我喝杯咖啡 ☕";
+
+/* 菜单最后一项 */
+"menu.quit" = "退出 {app}";
+
+/* 设置窗口标题 */
+"window.settings" = "{app} 设置";
+
+/* 欢迎窗口标题 */
+"window.welcome" = "欢迎使用 {app}";
+
+/* 收款码窗口标题 */
+"window.tip" = "请我喝杯咖啡";
+
+/* 切换失败提示框标题 */
+"error.title" = "{app} 操作失败";
+
+/* 切换失败时的详细原因 */
+"error.command" = "命令失败（{code}）：{command}";
+
+/* 切换失败时的详细原因 */
+"error.verify" = "写入后校验失败：{key}";
+
+/* 时间表摘要：周一到周五 */
+"schedule.weekdays" = "工作日";
+
+/* 时间表摘要：一周七天 */
+"schedule.everyDay" = "每天";
+
+/* 时间表摘要里星期之间的分隔符（注意英文是逗号加空格） */
+"schedule.daySeparator" = "、";
+
+/* 设置窗口的页签 */
+"settings.tabGeneral" = "通用";
+
+/* 设置窗口的页签 */
+"settings.tabSchedule" = "时间表";
+
+/* 设置窗口的页签：和系统专注模式联动 */
+"settings.tabFocusLink" = "专注联动";
+
+/* 设置 › 通用：开关 */
+"general.launchAnim" = "专注时也禁用 App 打开时的跳动";
+
+/* 设置 › 通用：开关 */
+"general.showLabel" = "菜单栏显示模式文字";
+
+/* 设置 › 通用：开关 */
+"general.clickToToggle" = "单击图标直接切换（右键打开菜单）";
+
+/* 设置 › 通用：开关 */
+"general.restoreOnQuit" = "退出时恢复自由模式";
+
+/* 设置 › 通用：开关 */
+"general.openAtLogin" = "开机自动启动";
+
+/* 设置 › 通用：语言选择 */
+"general.language" = "语言";
+
+/* 语言选择里的第一项 */
+"general.followSystem" = "跟随系统";
+
+/* 换语言后的提示 */
+"general.restartToApply" = "重新打开 {app} 后生效。";
+
+/* 换语言后的按钮 */
+"general.restartNow" = "立即重新打开";
+
+/* 语言选择里的英文（每种语言都写它自己的名字，不翻译） */
+"language.en" = "English";
+
+/* 语言选择里的简体中文（不翻译） */
+"language.zhHans" = "简体中文";
+
+/* 语言选择里的日文（不翻译） */
+"language.ja" = "日本語";
+
+/* 设置 › 时间表：总开关 */
+"schedule.enable" = "按时间表自动切换到专注模式";
+
+/* 设置 › 时间表：选星期 */
+"schedule.days" = "日期";
+
+/* 设置 › 时间表：开始时间 */
+"schedule.start" = "开始";
+
+/* 设置 › 时间表：结束时间 */
+"schedule.end" = "结束";
+
+/* 设置 › 时间表：说明 */
+"schedule.sameTime" = "开始和结束时间相同，时间表不会生效。";
+
+/* 设置 › 时间表：说明 */
+"schedule.explain" = "到开始时间自动进入专注，到结束时间自动恢复自由。中间仍可手动切换，时间表只在这两个时刻动作。";
+
+/* 设置 › 时间表：现在的状态 */
+"schedule.nowInside" = "现在：在时间段内。";
+
+/* 设置 › 时间表：现在的状态 */
+"schedule.nowOutside" = "现在：不在时间段内。";
+
+/* 设置 › 专注联动：说明 */
+"focusLink.intro" = "跟随系统的专注模式：勿扰（或任何专注模式）打开时，{app} 自动进入专注；关闭时自动恢复自由。";
+
+/* 设置 › 专注联动：分组标题 */
+"focusLink.setupOnce" = "一次性设置，约 1 分钟";
+
+/* 设置 › 专注联动：小字 */
+"focusLink.terminal" = "终端或启动器里也可用：open {scheme}://toggle";
+
+/* 欢迎窗口大标题 */
+"welcome.ready" = "{app} 已就绪";
+
+/* 欢迎窗口副标题 */
+"welcome.subtitle" = "专注时，让 Dock 图标不再跳动打扰你。";
+
+/* 欢迎窗口要点 */
+"welcome.click" = "点菜单栏里的图标就能切换。";
+
+/* 欢迎窗口要点 */
+"welcome.dockBlinks" = "切换时 Dock 会闪一下，这是正常的。";
+
+/* 欢迎窗口要点 */
+"welcome.badges" = "红色角标和通知照常，只是图标不再跳。";
+
+/* 欢迎窗口主按钮 */
+"welcome.start" = "开始使用";
+
+/* 欢迎窗口分隔线上的字 */
+"welcome.optional" = "可选";
+
+/* 欢迎窗口下半部分标题 */
+"welcome.dndTitle" = "开勿扰时自动切换";
+
+/* 欢迎窗口下半部分说明 */
+"welcome.dndSubtitle" = "在“快捷指令”里设置一次，约 1 分钟。不需要可以跳过。";
+
+/* 菜单栏示意图下的小字 */
+"welcome.menuBarHint" = "在屏幕右上角";
+
+/* 联动设置第 1 步 */
+"steps.openTitle" = "打开“快捷指令”，新建自动化";
+
+/* 联动设置第 1 步的按钮 */
+"steps.openButton" = "打开“快捷指令”";
+
+/* 联动设置第 2 步 */
+"steps.pickTitle" = "选专注模式和触发时机";
+
+/* 联动设置第 3 步。“打开 URL”是快捷指令里的动作名，要和系统界面一致。需日语母语者核对（对照 macOS 日文界面） */
+"steps.addURL" = "添加“打开 URL”，填这个链接";
+
+/* 联动设置第 4 步，后面接一个链接。需日语母语者核对（对照 macOS 日文界面） */
+"steps.repeatOff" = "再建一个“关闭时”，填";
+
+/* 联动设置下的小字 */
+"steps.requirement" = "需要 macOS 26 或更新。任何专注模式都可以，不限于勿扰。";
+
+/* 复制链接按钮 */
+"steps.copy" = "复制";
+
+/* 复制链接按钮，点过以后 */
+"steps.copied" = "已复制";
+
+/* 步骤里的路径：快捷指令 App 的名字，要和系统一致 */
+"crumb.shortcuts" = "快捷指令";
+
+/* 步骤里的路径：快捷指令里的页面名，要和系统一致 */
+"crumb.automation" = "自动化";
+
+/* 步骤里的路径：系统的专注模式，要和系统一致 */
+"crumb.focus" = "专注模式";
+
+/* 步骤里的路径：系统的勿扰模式，要和系统一致 */
+"crumb.dnd" = "勿扰模式";
+
+/* 步骤里的路径：自动化的触发时机，要和系统一致。需日语母语者核对（对照 macOS 日文界面） */
+"crumb.turningOn" = "打开时";
+
+/* 步骤里的路径：自动化的运行方式，要和系统一致。需日语母语者核对（对照 macOS 日文界面） */
+"crumb.runImmediately" = "立即运行";
+
+/* 收款码窗口标题 */
+"tip.thanks" = "谢谢你的咖啡 ☕";
+
+/* 收款码窗口说明 */
+"tip.scan" = "用手机微信或支付宝扫一扫，金额随意。";
+
+/* 收款码窗口下方链接 */
+"tip.card" = "用银行卡 / Apple Pay 支付";

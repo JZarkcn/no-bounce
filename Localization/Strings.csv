@@ -1,0 +1,80 @@
+key,context,zh-Hans,en,ja
+CFBundleDisplayName,App 名称：程序坞、启动台、Finder、菜单栏,静坞,No Bounce,No Bounce
+CFBundleName,App 短名称（最多 15 个字符）,静坞,No Bounce,No Bounce
+mode.focus,模式名：不跳。菜单栏图标旁的文字,专注,Focus,集中
+mode.normal,模式名：正常跳。菜单栏图标旁的文字,自由,Normal,通常
+status.tipFocus,鼠标停在菜单栏图标上的提示,专注模式：Dock 图标不会跳动提醒,Focus: Dock icons won't bounce,集中：Dock のアイコンは跳ねません
+status.tipNormal,鼠标停在菜单栏图标上的提示,自由模式：Dock 图标会正常跳动提醒,Normal: Dock icons bounce as usual,通常：Dock のアイコンはいつも通り跳ねます
+menu.headerFocus,菜单第一行（灰色，不能点）,当前：专注模式（不跳动）,Focus mode — icons don't bounce,現在：集中（アイコンは跳ねません）
+menu.headerNormal,菜单第一行（灰色，不能点）,当前：自由模式（正常跳动）,Normal mode — icons bounce,現在：通常（アイコンは跳ねます）
+menu.schedule,菜单第二行，summary 例如“工作日 09:00–18:00”,时间表：{summary},Schedule: {summary},スケジュール：{summary}
+menu.switchToNormal,菜单项,切换到自由模式,Switch to Normal,通常に切り替え
+menu.switchToFocus,菜单项,切换到专注模式,Switch to Focus,集中に切り替え
+menu.launchOption,菜单项（可勾选），和设置里同一个开关,也禁止打开 App 时的跳动,Also Stop Bounce When Apps Open,アプリを開くときの跳ねも止める
+menu.clickOption,菜单项（可勾选），和设置里同一个开关,单击图标直接切换（右键打开菜单）,Click Icon to Switch (Right-Click for Menu),アイコンのクリックで切り替え（右クリックでメニュー）
+menu.settings,菜单项和欢迎窗口按钮,设置…,Settings…,設定…
+menu.howItWorks,菜单项，打开欢迎窗口,使用说明,How It Works,使い方
+menu.tip,菜单项，打赏,请我喝杯咖啡 ☕,Buy Me a Coffee ☕,コーヒーをおごる ☕
+menu.quit,菜单最后一项,退出 {app},Quit {app},{app} を終了
+window.settings,设置窗口标题,{app} 设置,{app} Settings,{app} 設定
+window.welcome,欢迎窗口标题,欢迎使用 {app},Welcome to {app},{app} へようこそ
+window.tip,收款码窗口标题,请我喝杯咖啡,Buy Me a Coffee,コーヒーをおごる
+error.title,切换失败提示框标题,{app} 操作失败,{app} couldn't switch,{app} は切り替えられませんでした
+error.command,切换失败时的详细原因,命令失败（{code}）：{command},Command failed ({code}): {command},コマンドが失敗しました（{code}）：{command}
+error.verify,切换失败时的详细原因,写入后校验失败：{key},Setting did not stick after writing: {key},書き込んだ設定が反映されませんでした：{key}
+schedule.weekdays,时间表摘要：周一到周五,工作日,Weekdays,平日
+schedule.everyDay,时间表摘要：一周七天,每天,Every day,毎日
+schedule.daySeparator,时间表摘要里星期之间的分隔符（注意英文是逗号加空格）,、,", ",・
+settings.tabGeneral,设置窗口的页签,通用,General,一般
+settings.tabSchedule,设置窗口的页签,时间表,Schedule,スケジュール
+settings.tabFocusLink,设置窗口的页签：和系统专注模式联动,专注联动,Focus Link,集中モード連携
+general.launchAnim,设置 › 通用：开关,专注时也禁用 App 打开时的跳动,"In Focus, also stop the bounce when apps open",集中中はアプリを開くときの跳ねも止める
+general.showLabel,设置 › 通用：开关,菜单栏显示模式文字,Show mode name in the menu bar,メニューバーにモード名を表示
+general.clickToToggle,设置 › 通用：开关,单击图标直接切换（右键打开菜单）,Click the icon to switch (right-click for menu),アイコンのクリックで切り替え（右クリックでメニュー）
+general.restoreOnQuit,设置 › 通用：开关,退出时恢复自由模式,Return to Normal when quitting,終了時に通常に戻す
+general.openAtLogin,设置 › 通用：开关,开机自动启动,Open at login,ログイン時に開く
+general.language,设置 › 通用：语言选择,语言,Language,言語
+general.followSystem,语言选择里的第一项,跟随系统,Follow system,システムに合わせる
+general.restartToApply,换语言后的提示,重新打开 {app} 后生效。,Restart {app} to apply.,{app} を再起動すると反映されます。
+general.restartNow,换语言后的按钮,立即重新打开,Restart Now,今すぐ再起動
+language.en,语言选择里的英文（每种语言都写它自己的名字，不翻译）,English,English,English
+language.zhHans,语言选择里的简体中文（不翻译）,简体中文,简体中文,简体中文
+language.ja,语言选择里的日文（不翻译）,日本語,日本語,日本語
+schedule.enable,设置 › 时间表：总开关,按时间表自动切换到专注模式,Switch to Focus automatically on a schedule,スケジュールに合わせて自動で集中に切り替え
+schedule.days,设置 › 时间表：选星期,日期,Days,曜日
+schedule.start,设置 › 时间表：开始时间,开始,Start,開始
+schedule.end,设置 › 时间表：结束时间,结束,End,終了
+schedule.sameTime,设置 › 时间表：说明,开始和结束时间相同，时间表不会生效。,"Start and end are the same time, so the schedule never runs.",開始と終了が同じ時刻のため、スケジュールは動きません。
+schedule.explain,设置 › 时间表：说明,到开始时间自动进入专注，到结束时间自动恢复自由。中间仍可手动切换，时间表只在这两个时刻动作。,Focus turns on at the start time and back to Normal at the end time. You can still switch by hand in between; the schedule only acts at those two moments.,開始時刻に集中になり、終了時刻に通常へ戻ります。その間も手動で切り替えられます。スケジュールが動くのはこの 2 つの時刻だけです。
+schedule.nowInside,设置 › 时间表：现在的状态,现在：在时间段内。,Right now: inside the schedule.,現在：スケジュールの時間内です。
+schedule.nowOutside,设置 › 时间表：现在的状态,现在：不在时间段内。,Right now: outside the schedule.,現在：スケジュールの時間外です。
+focusLink.intro,设置 › 专注联动：说明,跟随系统的专注模式：勿扰（或任何专注模式）打开时，{app} 自动进入专注；关闭时自动恢复自由。,"Follow a macOS Focus: when Do Not Disturb (or any Focus) turns on, {app} switches to Focus; when it turns off, back to Normal.",macOS の集中モードに連動：おやすみモード（またはほかの集中モード）がオンになると {app} は集中に、オフになると通常に戻ります。
+focusLink.setupOnce,设置 › 专注联动：分组标题,一次性设置，约 1 分钟,"Set up once, about a minute",最初に一度だけ設定（約 1 分）
+focusLink.terminal,设置 › 专注联动：小字,终端或启动器里也可用：open {scheme}://toggle,Also works from Terminal or launchers: open {scheme}://toggle,ターミナルやランチャーからも使えます：open {scheme}://toggle
+welcome.ready,欢迎窗口大标题,{app} 已就绪,{app} is ready,{app} の準備ができました
+welcome.subtitle,欢迎窗口副标题,专注时，让 Dock 图标不再跳动打扰你。,Stop Dock icons from bouncing while you focus.,集中したいとき、Dock のアイコンが跳ねて邪魔をしないようにします。
+welcome.click,欢迎窗口要点,点菜单栏里的图标就能切换。,Click the icon in the menu bar to switch.,メニューバーのアイコンをクリックすると切り替わります。
+welcome.dockBlinks,欢迎窗口要点,切换时 Dock 会闪一下，这是正常的。,The Dock blinks for a second when you switch. That's normal.,切り替えるとき Dock が一瞬消えますが、正常な動作です。
+welcome.badges,欢迎窗口要点,红色角标和通知照常，只是图标不再跳。,Badges and notifications still arrive; only the bounce stops.,バッジや通知はいつも通り届きます。止まるのは跳ねる動きだけです。
+welcome.start,欢迎窗口主按钮,开始使用,Start Using,使い始める
+welcome.optional,欢迎窗口分隔线上的字,可选,Optional,オプション
+welcome.dndTitle,欢迎窗口下半部分标题,开勿扰时自动切换,Switch automatically with Do Not Disturb,おやすみモードと連動して自動で切り替え
+welcome.dndSubtitle,欢迎窗口下半部分说明,在“快捷指令”里设置一次，约 1 分钟。不需要可以跳过。,"Set up once in Shortcuts, about a minute. Skip it if you like.",「ショートカット」で一度だけ設定します（約 1 分）。不要ならスキップできます。
+welcome.menuBarHint,菜单栏示意图下的小字,在屏幕右上角,Top right of your screen,画面の右上
+steps.openTitle,联动设置第 1 步,打开“快捷指令”，新建自动化,Open Shortcuts and add an Automation,「ショートカット」を開いてオートメーションを追加
+steps.openButton,联动设置第 1 步的按钮,打开“快捷指令”,Open Shortcuts,「ショートカット」を開く
+steps.pickTitle,联动设置第 2 步,选专注模式和触发时机,Pick the Focus and when it runs,集中モードと実行タイミングを選ぶ
+steps.addURL,联动设置第 3 步。“打开 URL”是快捷指令里的动作名，要和系统界面一致。需日语母语者核对（对照 macOS 日文界面）,添加“打开 URL”，填这个链接,Add “Open URLs” with this link,「URL を開く」を追加してこのリンクを入力
+steps.repeatOff,联动设置第 4 步，后面接一个链接。需日语母语者核对（对照 macOS 日文界面）,再建一个“关闭时”，填,Repeat for “When Turning Off” with,「オフにしたとき」でも同じように作成：
+steps.requirement,联动设置下的小字,需要 macOS 26 或更新。任何专注模式都可以，不限于勿扰。,"Needs macOS 26 or later. Works with any Focus, not just Do Not Disturb.",macOS 26 以降が必要です。おやすみモードに限らず、どの集中モードでも使えます。
+steps.copy,复制链接按钮,复制,Copy,コピー
+steps.copied,复制链接按钮，点过以后,已复制,Copied,コピーしました
+crumb.shortcuts,步骤里的路径：快捷指令 App 的名字，要和系统一致,快捷指令,Shortcuts,ショートカット
+crumb.automation,步骤里的路径：快捷指令里的页面名，要和系统一致,自动化,Automation,オートメーション
+crumb.focus,步骤里的路径：系统的专注模式，要和系统一致,专注模式,Focus,集中モード
+crumb.dnd,步骤里的路径：系统的勿扰模式，要和系统一致,勿扰模式,Do Not Disturb,おやすみモード
+crumb.turningOn,步骤里的路径：自动化的触发时机，要和系统一致。需日语母语者核对（对照 macOS 日文界面）,打开时,When Turning On,オンにしたとき
+crumb.runImmediately,步骤里的路径：自动化的运行方式，要和系统一致。需日语母语者核对（对照 macOS 日文界面）,立即运行,Run Immediately,すぐに実行
+tip.thanks,收款码窗口标题,谢谢你的咖啡 ☕,Thanks for the coffee ☕,コーヒーをありがとう ☕
+tip.scan,收款码窗口说明,用手机微信或支付宝扫一扫，金额随意。,Scan with your phone. Any amount helps.,スマートフォンで読み取ってください。金額はおまかせです。
+tip.card,收款码窗口下方链接,用银行卡 / Apple Pay 支付,Pay by card instead,カードまたは Apple Pay で支払う

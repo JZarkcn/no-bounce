@@ -7,23 +7,21 @@ struct ShortcutsSetupSteps: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            StepRow(n: 1, title: tr("Open Shortcuts and add an automation", "打开“快捷指令”，新建自动化")) {
-                Crumbs([tr("Shortcuts", "快捷指令"), tr("Automation", "自动化"), "+"])
-                Button(tr("Open Shortcuts", "打开“快捷指令”"), action: openShortcuts)
+            StepRow(n: 1, title: L10n.stepsOpenTitle) {
+                Crumbs([L10n.crumbShortcuts, L10n.crumbAutomation, "+"])
+                Button(L10n.stepsOpenButton, action: openShortcuts)
                     .controlSize(.small)
             }
-            StepRow(n: 2, title: tr("Pick the Focus and when it runs", "选专注模式和触发时机")) {
-                Crumbs([tr("Focus", "专注模式"), tr("Do Not Disturb", "勿扰模式"),
-                        tr("When Turning On", "打开时"), tr("Run Immediately", "立即运行")])
+            StepRow(n: 2, title: L10n.stepsPickTitle) {
+                Crumbs([L10n.crumbFocus, L10n.crumbDnd, L10n.crumbTurningOn, L10n.crumbRunImmediately])
             }
-            StepRow(n: 3, title: tr("Add “Open URLs” with this link", "添加“打开 URL”，填这个链接")) {
+            StepRow(n: 3, title: L10n.stepsAddURL) {
                 urlRow("\(AppInfo.urlScheme)://on")
             }
-            StepRow(n: 4, title: tr("Repeat for “When Turning Off” with", "再建一个“关闭时”，填")) {
+            StepRow(n: 4, title: L10n.stepsRepeatOff) {
                 urlRow("\(AppInfo.urlScheme)://off")
             }
-            Text(tr("Needs macOS 26 or later. Works with any Focus, not just Do Not Disturb.",
-                    "需要 macOS 26 或更新。任何专注模式都可以，不限于勿扰。"))
+            Text(L10n.stepsRequirement)
                 .font(.caption).foregroundStyle(.secondary)
         }
     }
@@ -33,7 +31,7 @@ struct ShortcutsSetupSteps: View {
             Text(url).font(.system(.body, design: .monospaced)).textSelection(.enabled)
                 .padding(.horizontal, 8).padding(.vertical, 3)
                 .background(RoundedRectangle(cornerRadius: 6).fill(Color.primary.opacity(0.06)))
-            Button(copied.last == url ? tr("Copied", "已复制") : tr("Copy", "复制")) {
+            Button(copied.last == url ? L10n.stepsCopied : L10n.stepsCopy) {
                 NSPasteboard.general.clearContents()
                 NSPasteboard.general.setString(url, forType: .string)
                 copied.last = url

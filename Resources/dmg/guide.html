@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>No Bounce 静坞 · Install Guide 安装指南</title>
+<title>No Bounce 静坞 · Install Guide 安装指南 · インストールガイド</title>
 <style>
   :root { --bg:#f6f5fc; --card:#fff; --ink:#26215c; --muted:#5f5e5a; --accent:#534ab7; --line:#dcd9f3; }
   @media (prefers-color-scheme: dark) { :root { --bg:#1c1b26; --card:#272535; --ink:#eeedfe; --muted:#b4b2a9; --accent:#afa9ec; --line:#3c3489; } }
@@ -29,9 +29,10 @@
 </head>
 <body>
 <main>
-  <div class="lang" role="group" aria-label="Language 语言">
+  <div class="lang" role="group" aria-label="Language 语言 言語">
     <button type="button" data-lang="en" aria-pressed="true">English</button>
     <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+    <button type="button" data-lang="ja" aria-pressed="false">日本語</button>
   </div>
 
   <section data-lang-block="en">
@@ -97,6 +98,37 @@
       <p><code>xattr -dr com.apple.quarantine "/Applications/No Bounce.app"</code></p>
     </details>
   </section>
+  <section data-lang-block="ja" lang="ja" hidden>
+    <h1>No Bounce を初めて開くとき</h1>
+    <p class="sub">No Bounce は有料の Apple Developer ID で署名されていないため、最初の 1 回だけ macOS に止められます。一度許可すれば、次からは普通に開けます。</p>
+
+    <section class="step">
+      <h2><span class="num">1</span>No Bounce を一度開く</h2>
+      <p>「アプリケーション」フォルダで No Bounce をダブルクリックします。このメッセージが出たら「<b>完了</b>」をクリックします。</p>
+      <img src="{{BLOCKED_JA}}" alt="“No Bounce”は開かれませんでした のメッセージ。「完了」ボタンを丸で囲んでいる" width="266">
+    </section>
+
+    <section class="step">
+      <h2><span class="num">2</span>「プライバシーとセキュリティ」を開く</h2>
+      <a class="btn" href="x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension">「プライバシーとセキュリティ」を開く</a>
+      <p class="note">ブラウザが「システム設定」を開いてよいか聞いてきたら「許可」をクリックします。何も起きない場合は「システム設定」を開き、サイドバーの「プライバシーとセキュリティ」をクリックします。</p>
+    </section>
+
+    <section class="step">
+      <h2><span class="num">3</span>下までスクロールして「このまま開く」をクリック</h2>
+      <p>「セキュリティ」の下にあるこの行の「<b>このまま開く</b>」をクリックし、Mac のパスワードを入力して「開く」をクリックします。</p>
+      <img src="{{SECURITY_JA}}" alt="「セキュリティ」の下、No Bounce がブロックされた行の右にある「このまま開く」ボタン" width="400">
+      <p class="note">この行が見当たらない場合は、手順 1 に戻ってもう一度 No Bounce をダブルクリックしてください。この行はブロックされてから約 1 時間だけ表示されます。</p>
+    </section>
+
+    <p>終わると、画面右上のメニューバーに 🔔 のアイコンが表示されます。これが No Bounce です。</p>
+
+    <details>
+      <summary>ターミナルを使えるなら、コマンド 1 行でも OK</summary>
+      <p>これを実行してから、普通に開いてください：</p>
+      <p><code>xattr -dr com.apple.quarantine "/Applications/No Bounce.app"</code></p>
+    </details>
+  </section>
 </main>
 <script>
   (function () {
@@ -106,11 +138,11 @@
         el.hidden = el.getAttribute("data-lang-block") !== lang;
       });
       buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
-      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
     }
     buttons.forEach(function (b) { b.addEventListener("click", function () { show(b.dataset.lang); }); });
     var pref = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
-    show(/^zh/i.test(pref) ? "zh" : "en");
+    show(/^zh/i.test(pref) ? "zh" : /^ja/i.test(pref) ? "ja" : "en");
   })();
 </script>
 </body>

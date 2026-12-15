@@ -6,7 +6,7 @@
 
 <p align="center">
   Stop Dock icons from bouncing while you focus. One click in the menu bar.<br>
-  <a href="README.zh-CN.md">中文说明（静坞）</a>
+  <a href="README.zh-CN.md">中文说明（静坞）</a> · <a href="README.ja.md">日本語</a>
 </p>
 
 <p align="center">
@@ -22,14 +22,14 @@ When an app wants your attention, macOS bounces its Dock icon until you look. No
 - **Follows Do Not Disturb (macOS 26+):** a one-time Shortcuts automation switches No Bounce when a Focus turns on or off. The app walks you through it.
 - **Has URL commands:** `open nobounce://on`, `off`, `toggle` and `settings` work from Terminal, Raycast, Alfred or Shortcuts.
 - **Stays out of the way:** no Dock icon, no ⌘Tab entry, no network access, no tracking.
-- **Speaks English and Simplified Chinese:** it follows your system language, and you can change it in Settings.
+- **Speaks English, Simplified Chinese and Japanese:** it follows your system language, and you can change it in Settings. Every sentence lives in one table, so adding a language is one more column (see [Translating](#translating)).
 
 Badges and notifications still arrive as usual. Only the bounce stops.
 
 ## Install
 
 1. Download `NoBounce-<version>.dmg` from [Releases](../../releases) and drag **No Bounce** to Applications.
-2. The first time you open it, macOS will say it can't verify the app, because No Bounce isn't signed with a paid Apple Developer ID yet. Click **Done**, then go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**. You only need to do this once.
+2. The first time you open it, macOS will say it can't verify the app, because No Bounce is signed with a free Apple developer account, not a paid Developer ID, so Apple hasn't notarized it. Click **Done**, then go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**. You only need to do this once.
 
    If you're comfortable with Terminal, this does the same thing:
 
@@ -66,13 +66,15 @@ What that means in practice:
 
 ## Build from source
 
-Needs macOS 13+ and the Xcode Command Line Tools (`xcode-select --install`). Full Xcode isn't required.
+Needs Xcode 16 or later. Open `NoBounce.xcodeproj` and press Run, or from Terminal:
 
 ```bash
 git clone <this repo> && cd <repo folder>
-scripts/build-app.sh            # builds "build/No Bounce.app" and NoBounce.zip
+scripts/build-app.sh            # builds "build/No Bounce.app" (Release, universal) and NoBounce.zip
 scripts/build-app.sh --install  # also copies it to /Applications and opens it
 ```
+
+The project signs with the author's free developer team. Use your own with `TEAM=<your team ID> scripts/build-app.sh`, or `TEAM=- scripts/build-app.sh` to sign for this Mac only. In Xcode, pick your team under Signing & Capabilities.
 
 To build the DMG:
 
@@ -81,7 +83,15 @@ python3 -m venv .venv-dmg && .venv-dmg/bin/pip install dmgbuild   # once
 scripts/build-app.sh && DMGBUILD=.venv-dmg/bin/dmgbuild scripts/build-dmg.sh
 ```
 
-The app is about 1,000 lines of Swift with no dependencies. `swift run NoBounce --snapshot <dir>` renders every window to PNG (debug builds only).
+The app is about 1,000 lines of Swift with no dependencies. A Debug build renders every window to PNG: `"No Bounce.app/Contents/MacOS/NoBounce" --snapshot <dir> -AppleLanguages "(ja)"`.
+
+## Translating
+
+Every sentence the app shows is one row in [`Localization/Strings.csv`](Localization/Strings.csv): a key, a note on where it appears, then one column per language. [`Localization/Terms.csv`](Localization/Terms.csv) fixes the key words (Focus = 专注 = 集中, Do Not Disturb = 勿扰 = おやすみモード …), and the check fails if a sentence uses a term differently.
+
+1. Add a column headed with the language code (`ko`, `fr`, `de`, `zh-Hant` …) to both tables and fill it in. Empty cells show English.
+2. Add the code to `CFBundleLocalizations` in `Resources/Info.plist`, to `knownRegions` in the Xcode project, and to `L10n.languages`.
+3. Run `python3 scripts/localize.py`. It writes the `.lproj` files and the Swift accessors; every build runs it with `--check`.
 
 ## Uninstall
 
@@ -89,7 +99,7 @@ The app is about 1,000 lines of Swift with no dependencies. `swift run NoBounce 
 pkill -x NoBounce; rm -rf "/Applications/No Bounce.app"
 defaults delete com.apple.dock no-bouncing 2>/dev/null
 defaults delete com.apple.dock launchanim 2>/dev/null
-defaults delete local.nobounce.app 2>/dev/null
+defaults delete sg.jzarkcn.nobounce 2>/dev/null
 killall Dock
 ```
 

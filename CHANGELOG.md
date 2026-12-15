@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.0
+
+- Japanese, alongside English and Simplified Chinese. Pick it in Settings or follow the system language.
+- All text now lives in one table (`Localization/Strings.csv`) with a term list (`Localization/Terms.csv`). Adding a language is one more column; every build checks that the tables, the code and the translations of key terms agree.
+- Built with Xcode (`NoBounce.xcodeproj`) instead of Swift Package Manager.
+- Signed with a free Apple developer account (team C26A4799Y3) instead of an ad-hoc signature. macOS still asks you to approve it once in Privacy & Security, because the app isn't notarized.
+- New bundle id `sg.jzarkcn.nobounce`. Settings from 0.5 move over on first launch. If you used Open at login, turn it on again in Settings.
+- The install guide in the DMG is in English, Chinese and Japanese.
+
 ## 0.5.0 — first public release
 
 - New name: **No Bounce** (Chinese: 静坞). Links that use the old `stilldock://` and `dockfocus://` schemes still work, and settings from older versions carry over on first launch.

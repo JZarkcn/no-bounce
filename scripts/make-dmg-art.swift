@@ -1,6 +1,6 @@
 // 生成 DMG 安装窗口背景图与安装指南里的示意图。
 // 用法：swiftc -O scripts/make-dmg-art.swift -o build/make-dmg-art && build/make-dmg-art <输出目录>
-// 产物：background.png / background@2x.png（720×480 窗口，中英双语），blocked-en/zh.png、security-en/zh.png（指南示意图，@2x）
+// 产物：background.png / background@2x.png（720×480 窗口，中英双语），blocked-en/zh/ja.png、security-en/zh/ja.png（指南示意图，@2x）
 import AppKit
 import SwiftUI
 
@@ -16,26 +16,29 @@ let alertRed = Color(red: 0.89, green: 0.29, blue: 0.29)
 
 // MARK: - 文案（示意图要和对应语言的 macOS 界面一致）
 
+// 日文按 macOS 日文界面的措辞写，发布前请用日文系统核对一次。
 struct Copy {
-    let zh: Bool
-    func t(_ en: String, _ zh: String) -> String { self.zh ? zh : en }
-    var notOpened: String { t("“\(appName)” Not Opened", "未打开“\(appName)”") }
+    let lang: String   // en / zh / ja
+    func t(_ en: String, _ zh: String, _ ja: String) -> String { lang == "zh" ? zh : lang == "ja" ? ja : en }
+    var notOpened: String { t("“\(appName)” Not Opened", "未打开“\(appName)”", "“\(appName)”は開かれませんでした") }
     var cantVerify: String {
         t("Apple could not verify “\(appName)” is free of malware that may harm your Mac or compromise your privacy.",
-          "Apple 无法验证“\(appName)”是否包含可能危害 Mac 安全或泄漏隐私的恶意软件。")
+          "Apple 无法验证“\(appName)”是否包含可能危害 Mac 安全或泄漏隐私的恶意软件。",
+          "Apple は、“\(appName)”に Mac に損害を与えたりプライバシーを侵害したりする可能性のあるマルウェアが含まれていないことを検証できませんでした。")
     }
-    var done: String { t("Done", "完成") }
-    var trash: String { t("Move to Trash", "移到废纸篓") }
-    var privacy: String { t("Privacy & Security", "隐私与安全性") }
-    var scrollDown: String { t("Scroll to the bottom", "往下滚到底") }
-    var security: String { t("Security", "安全性") }
-    var allowFrom: String { t("Allow applications from", "允许以下来源的应用程序") }
-    var knownDevs: String { t("App Store & Known Developers", "App Store 与已知开发者") }
-    var blocked: String { t("“\(appName)” was blocked to protect your Mac.", "已阻止“\(appName)”以保护 Mac。") }
-    var openAnyway: String { t("Open Anyway", "仍要打开") }
+    var done: String { t("Done", "完成", "完了") }
+    var trash: String { t("Move to Trash", "移到废纸篓", "ゴミ箱に入れる") }
+    var privacy: String { t("Privacy & Security", "隐私与安全性", "プライバシーとセキュリティ") }
+    var scrollDown: String { t("Scroll to the bottom", "往下滚到底", "一番下までスクロール") }
+    var security: String { t("Security", "安全性", "セキュリティ") }
+    var allowFrom: String { t("Allow applications from", "允许以下来源的应用程序", "アプリケーションの実行許可") }
+    var knownDevs: String { t("App Store & Known Developers", "App Store 与已知开发者", "App Store と既知のデベロッパ") }
+    var blocked: String { t("“\(appName)” was blocked to protect your Mac.", "已阻止“\(appName)”以保护 Mac。", "“\(appName)”は Mac を保護するためにブロックされました。") }
+    var openAnyway: String { t("Open Anyway", "仍要打开", "このまま開く") }
     var thenPassword: String {
         t("After “Open Anyway”, enter your Mac password, then click “Open”.",
-          "点“仍要打开”后，输入开机密码，再点“打开”。")
+          "点“仍要打开”后，输入开机密码，再点“打开”。",
+          "「このまま開く」をクリックしたら Mac のパスワードを入力し、「開く」をクリックします。")
     }
 }
 
@@ -223,8 +226,8 @@ MainActor.assumeIsolated {
     try? FileManager.default.createDirectory(at: outDir, withIntermediateDirectories: true)
     save(Background(), "background.png", scale: 1)
     save(Background(), "background@2x.png", scale: 2)
-    for (lang, zh) in [("en", false), ("zh", true)] {
-        save(BlockedDialogMock(c: Copy(zh: zh)).padding(10), "blocked-\(lang).png", scale: 2)
-        save(SecurityMock(c: Copy(zh: zh)).padding(10), "security-\(lang).png", scale: 2)
+    for lang in ["en", "zh", "ja"] {
+        save(BlockedDialogMock(c: Copy(lang: lang)).padding(10), "blocked-\(lang).png", scale: 2)
+        save(SecurityMock(c: Copy(lang: lang)).padding(10), "security-\(lang).png", scale: 2)
     }
 }

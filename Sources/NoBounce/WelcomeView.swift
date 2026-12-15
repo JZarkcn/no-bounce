@@ -22,9 +22,8 @@ struct WelcomeView: View {
             HStack(spacing: 12) {
                 Image(systemName: "moon.fill").font(.system(size: 28)).foregroundStyle(.indigo)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(tr("\(AppInfo.name) is ready", "\(AppInfo.nameZh) 已就绪")).font(.title2.bold())
-                    Text(tr("Stop Dock icons from bouncing while you focus.",
-                            "专注时，让 Dock 图标不再跳动打扰你。"))
+                    Text(L10n.welcomeReady).font(.title2.bold())
+                    Text(L10n.welcomeSubtitle)
                         .foregroundStyle(.secondary)
                 }
             }
@@ -32,18 +31,16 @@ struct WelcomeView: View {
             MenuBarMock()
 
             VStack(alignment: .leading, spacing: 8) {
-                bullet("hand.tap", tr("Click the icon in the menu bar to switch.", "点菜单栏里的图标就能切换。"))
+                bullet("hand.tap", L10n.welcomeClick)
                 bullet("arrow.triangle.2.circlepath",
-                       tr("The Dock blinks for a second when you switch. That's normal.",
-                          "切换时 Dock 会闪一下，这是正常的。"))
-                bullet("bell.badge", tr("Badges and notifications still arrive; only the bounce stops.",
-                                        "红色角标和通知照常，只是图标不再跳。"))
+                       L10n.welcomeDockBlinks)
+                bullet("bell.badge", L10n.welcomeBadges)
             }
 
             HStack {
-                Button(tr("Settings…", "设置…"), action: openSettings)
+                Button(L10n.menuSettings, action: openSettings)
                 Spacer()
-                Button(tr("Start Using", "开始使用"), action: close)
+                Button(L10n.welcomeStart, action: close)
                     .keyboardShortcut(.defaultAction)
                     .controlSize(.large)
             }
@@ -62,7 +59,7 @@ struct WelcomeView: View {
     private var divider: some View {
         HStack(spacing: 10) {
             Rectangle().fill(Color.secondary.opacity(0.3)).frame(height: 1)
-            Text(tr("Optional", "可选")).font(.caption.weight(.medium)).foregroundStyle(.secondary)
+            Text(L10n.welcomeOptional).font(.caption.weight(.medium)).foregroundStyle(.secondary)
             Rectangle().fill(Color.secondary.opacity(0.3)).frame(height: 1)
         }
         .padding(.horizontal, 24)
@@ -75,10 +72,9 @@ struct WelcomeView: View {
             ShortcutsSetupSteps().padding(.top, 12)
         } label: {
             VStack(alignment: .leading, spacing: 2) {
-                Text(tr("Switch automatically with Do Not Disturb", "开勿扰时自动切换"))
+                Text(L10n.welcomeDndTitle)
                     .font(.headline)
-                Text(tr("Set up once in Shortcuts, about a minute. Skip it if you like.",
-                        "在“快捷指令”里设置一次，约 1 分钟。不需要可以跳过。"))
+                Text(L10n.welcomeDndSubtitle)
                     .font(.callout).foregroundStyle(.secondary)
             }
         }
@@ -94,7 +90,7 @@ private struct MenuBarMock: View {
             Image(systemName: "battery.75percent").foregroundStyle(.secondary)
             HStack(spacing: 4) {
                 Image(systemName: "bell")
-                Text(tr("Normal", "自由"))
+                Text(L10n.modeNormal)
             }
             .font(.system(size: 13, weight: .medium))
             .padding(.horizontal, 8).padding(.vertical, 3)
@@ -106,7 +102,7 @@ private struct MenuBarMock: View {
         .padding(.horizontal, 14).padding(.vertical, 7)
         .background(RoundedRectangle(cornerRadius: 10).fill(Color.primary.opacity(0.05)))
         .overlay(alignment: .bottomTrailing) {
-            Text(tr("Top right of your screen", "在屏幕右上角"))
+            Text(L10n.welcomeMenuBarHint)
                 .font(.caption2).foregroundStyle(.secondary)
                 .offset(y: 16).padding(.trailing, 60)
         }

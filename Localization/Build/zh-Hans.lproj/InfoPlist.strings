@@ -1,0 +1,7 @@
+/* Generated from Localization/Strings.csv by scripts/localize.py. Do not edit. */
+
+/* App 名称：程序坞、启动台、Finder、菜单栏 */
+"CFBundleDisplayName" = "静坞";
+
+/* App 短名称（最多 15 个字符） */
+"CFBundleName" = "静坞";

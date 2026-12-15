@@ -3,8 +3,15 @@ import SwiftUI
 
 let app = NSApplication.shared
 
+// 读任何界面文字之前：先搬旧设置，再把“设置里选的语言”交给系统的本地化机制。
+Pref.migrateFromLegacy()
+if UserDefaults.standard.string(forKey: L10n.overrideKey) == "zh" {
+    UserDefaults.standard.set("zh-Hans", forKey: L10n.overrideKey)
+}
+L10n.applyLanguageOverride()
+
 #if DEBUG
-// 调试用：swift run NoBounce --snapshot <目录>  把各窗口渲染成 PNG，便于检查界面（不改动 Dock）。
+// 调试用：Debug 版 App 加 --snapshot <目录> [-AppleLanguages "(ja)"]  把各窗口渲染成 PNG，便于检查界面（不改动 Dock）。
 if let i = CommandLine.arguments.firstIndex(of: "--snapshot"), i + 1 < CommandLine.arguments.count {
     Pref.register()
     let dir = URL(fileURLWithPath: CommandLine.arguments[i + 1])
