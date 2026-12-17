@@ -1,4 +1,4 @@
-// 生成 DMG 安装窗口背景图与安装指南里的示意图。
+// 生成 DMG 安装窗口背景图（拖到“应用程序”，再打开）。
 // 用法：swiftc -O scripts/make-dmg-art.swift -o build/make-dmg-art && build/make-dmg-art <输出目录>
 // 产物：background.png / background@2x.png（720×480 窗口，中英双语），blocked-en/zh/ja.png、security-en/zh/ja.png（指南示意图，@2x）
 import AppKit
@@ -156,11 +156,10 @@ struct StepLine: View {
 /// 图标文字由 Finder 绘制：浅色模式黑字、深色模式白字。凡是放图标的区域都用中等亮度的紫色，
 /// 两种文字都能看清（对比度约 3.8 / 5.6），这样不依赖图标文字的精确位置。
 struct Background: View {
-    static let size = CGSize(width: 720, height: 480)
+    static let size = CGSize(width: 720, height: 320)
     // 与 scripts/dmg-settings.py 中的图标坐标一致（图标中心）
     static let appPos = CGPoint(x: 200, y: 112)
     static let appsPos = CGPoint(x: 520, y: 112)
-    static let guidePos = CGPoint(x: 85, y: 392)
     static let split: CGFloat = 212
 
     var body: some View {
@@ -170,42 +169,22 @@ struct Background: View {
             VStack(spacing: 2) {
                 Text("① Drag \(appName) to Applications").font(.system(size: 16, weight: .bold))
                 Text("把 \(appName) 拖到“应用程序”").font(.system(size: 12, weight: .medium)).opacity(0.85)
+                Text("\(appName) を「アプリケーション」にドラッグ").font(.system(size: 12, weight: .medium)).opacity(0.85)
             }
-            .foregroundStyle(.white).position(x: 360, y: 32)
+            .foregroundStyle(.white).position(x: 360, y: 40)
             Image(systemName: "arrow.right").font(.system(size: 42, weight: .bold))
                 .foregroundStyle(.white).position(x: 360, y: 112)
 
-            // 下半左：安装指南
-            Rectangle().fill(midIndigo).frame(width: 170, height: 480 - Background.split)
-                .offset(y: Background.split)
-            VStack(spacing: 3) {
-                Text("Open the guide").font(.system(size: 13, weight: .bold))
-                Text("先双击安装指南").font(.system(size: 11, weight: .medium)).opacity(0.85)
-                Image(systemName: "arrow.down").font(.system(size: 18, weight: .bold)).padding(.top, 2)
+            // 下半：打开后菜单栏出现图标（已公证，不需要放行步骤）
+            VStack(spacing: 5) {
+                Text("② Open \(appName) from Applications. Look for 🔔 in the menu bar.")
+                    .font(.system(size: 14, weight: .bold))
+                Text("② 在“应用程序”里打开 \(appName)，菜单栏会出现 🔔")
+                    .font(.system(size: 12, weight: .medium)).opacity(0.8)
+                Text("② 「アプリケーション」から \(appName) を開くと、メニューバーに 🔔 が出ます")
+                    .font(.system(size: 12, weight: .medium)).opacity(0.8)
             }
-            .foregroundStyle(.white).position(x: 85, y: 290)
-
-            // 下半右：步骤 + “仍要打开”按钮示意
-            VStack(spacing: 1) {
-                Text("② Blocked the first time? Allow it once").font(.system(size: 14, weight: .bold))
-                Text("第一次打开被拦住？放行一次就好").font(.system(size: 11, weight: .medium)).opacity(0.75)
-            }
-            .foregroundStyle(ink).position(x: 445, y: 240)
-            VStack(alignment: .leading, spacing: 9) {
-                StepLine(n: "1", en: "Double-click \(appName) in Applications, then click Done.",
-                         zh: "在“应用程序”里双击 \(appName)，点“完成”。")
-                StepLine(n: "2", en: "Open the guide on the left and click its Privacy & Security button.",
-                         zh: "打开左边的安装指南，点里面的“隐私与安全性”按钮。")
-                StepLine(n: "3", en: "Scroll down, click Open Anyway, enter your password.",
-                         zh: "滚到最下面，点“仍要打开”，输入密码。")
-            }
-            .frame(width: 330, alignment: .leading)
-            .position(x: 360, y: 352)
-            VStack(spacing: 14) {
-                OpenAnywayButton(label: "Open Anyway", size: 12)
-                OpenAnywayButton(label: "仍要打开", size: 12)
-            }
-            .position(x: 628, y: 352)
+            .foregroundStyle(ink).position(x: 360, y: 266)
         }
         .frame(width: Background.size.width, height: Background.size.height)
     }
@@ -226,8 +205,4 @@ MainActor.assumeIsolated {
     try? FileManager.default.createDirectory(at: outDir, withIntermediateDirectories: true)
     save(Background(), "background.png", scale: 1)
     save(Background(), "background@2x.png", scale: 2)
-    for lang in ["en", "zh", "ja"] {
-        save(BlockedDialogMock(c: Copy(lang: lang)).padding(10), "blocked-\(lang).png", scale: 2)
-        save(SecurityMock(c: Copy(lang: lang)).padding(10), "security-\(lang).png", scale: 2)
-    }
 }

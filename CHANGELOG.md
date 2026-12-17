@@ -5,7 +5,8 @@
 - Japanese, alongside English and Simplified Chinese. Pick it in Settings or follow the system language.
 - All text now lives in one table (`Localization/Strings.csv`) with a term list (`Localization/Terms.csv`). Adding a language is one more column; every build checks that the tables, the code and the translations of key terms agree.
 - Built with Xcode (`NoBounce.xcodeproj`) instead of Swift Package Manager.
-- The Xcode project signs local builds with a free Apple developer team. Release downloads stay ad-hoc signed and aren't notarized, so macOS still asks you to approve the app once in Privacy & Security.
+- Signed with an Apple Developer ID and notarized by Apple. No Bounce now opens like any other app: no more approving it in Privacy & Security.
+- Simpler DMG: drag to Applications, then open. The approval guide is gone.
 - New bundle id `sg.jzarkcn.nobounce`. Settings from 0.5 move over on first launch. If you used Open at login, turn it on again in Settings.
 - The install guide in the DMG is in English, Chinese and Japanese.
 

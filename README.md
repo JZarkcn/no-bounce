@@ -29,13 +29,7 @@ Badges and notifications still arrive as usual. Only the bounce stops.
 ## Install
 
 1. Download `NoBounce-<version>.dmg` from [Releases](../../releases) and drag **No Bounce** to Applications.
-2. The first time you open it, macOS will say it can't verify the app, because No Bounce isn't signed with a paid Apple Developer ID or notarized by Apple yet. Click **Done**, then go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**. You only need to do this once.
-
-   If you're comfortable with Terminal, this does the same thing:
-
-   ```bash
-   xattr -dr com.apple.quarantine "/Applications/No Bounce.app"
-   ```
+2. Open it. No Bounce is signed with an Apple Developer ID and notarized by Apple, so it opens like any other app. A 🔔 appears in the menu bar.
 
 Requires macOS 13 or later. Universal binary (Apple silicon and Intel).
 

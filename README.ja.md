@@ -29,13 +29,7 @@
 ## インストール
 
 1. [Releases](../../releases) から `NoBounce-<バージョン>.dmg` をダウンロードし、**No Bounce** を「アプリケーション」にドラッグします。
-2. 初めて開くとき、macOS は「検証できません」と表示します。No Bounce はまだ有料の Apple Developer ID で署名されておらず、Apple の公証も受けていないためです。「完了」をクリックしてから **システム設定 → プライバシーとセキュリティ** を開き、一番下までスクロールして **このまま開く** をクリックします。必要なのは最初の 1 回だけです。DMG の中の `Install Guide 安装指南.html` に画像付きの手順があります。
-
-   ターミナルを使えるなら、次の 1 行でも同じです：
-
-   ```bash
-   xattr -dr com.apple.quarantine "/Applications/No Bounce.app"
-   ```
+2. ダブルクリックで開きます。No Bounce は Apple Developer ID で署名され、Apple の公証を受けているので、ほかのアプリと同じようにそのまま開けます。メニューバーに 🔔 が表示されます。
 
 macOS 13 以降が必要です。Apple シリコンと Intel の両方に対応しています。
 
